@@ -21,8 +21,8 @@ from pySIMsalabim.utils.utils import update_cmd_pars
 
 ######### Functions #################################################################################
 
-def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', varFile = 'none', G_fracs = [], parallel = False, max_jobs = max(1,os.cpu_count()-1), run_mode = True, **kwargs):
-    """
+def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', varFile = 'none', G_fracs = None, parallel = False, max_jobs = max(1,os.cpu_count()-1), run_mode = True, **kwargs):
+    """Run steady-state JV simulations with SimSS, either a single one or one per light intensity (G_frac).
 
     Parameters
     ----------
@@ -30,20 +30,28 @@ def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', va
         Name of the device parameters file.
     session_path : string
         Path to the session folder where the simulation will run.
-    JV_file_name : string
-        Name of the JV file.
+    JV_file_name : string, optional
+        Name of the JV file, by default 'JV.dat'. With G_fracs, '_Gfrac_<G_frac>' is added to the name of each file.
+    varFile : string, optional
+        Name of the Var file, by default 'none' (no Var file is written).
+    G_fracs : List or None, optional
+        Fractions of the generation rate (G_frac) for which a JV curve is simulated, one simulation per value. 
+        If None (the default), a single simulation is run with the G_frac of the simulation setup. An empty list is an error (return code -1).
     parallel : bool, optional
-        Run the simulations in parallel, by default False
+        Run the simulations for the G_fracs in parallel, by default False
     max_jobs : int, optional
         Maximum number of parallel jobs, by default max(1,os.cpu_count()-1)
-    cmd_pars : _type_, optional
-        _description_, by default None
-    UUID : str, optional
-        _description_, by default ''
     run_mode : bool, optional
-        indicate whether the script is in 'web' mode (True) or standalone mode (False). Used to control the console output, by default True
+        True when called from a user interface (e.g. The Shell), False when called directly from a script or notebook. With True, a message describing the outcome of the run is returned and nothing is printed to the console, by default True
     **kwargs : dict
-        Additional arguments to be passed to the function.
+        Additional keyword arguments:
+
+        - cmd_pars : List of dict with additional command line parameters (par, val keys), by default None
+        - UUID : str, added to the names of the output files, by default ''
+        - verbose : bool, print the console output of the simulations, by default False
+        - threadsafe : bool, run filesafe runs (see run_simulation_filesafe), by default True on Windows and False otherwise
+        - turnoff_autoTidy : bool, turn off the autoTidy function of SIMsalabim, by default True for normal runs and False for filesafe runs
+        - force_multithreading : bool, use Python multithreading instead of GNU parallel for parallel runs on Linux, by default False
 
     Returns
     -------
@@ -53,16 +61,18 @@ def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', va
         Message from the simulation.
 
     """
+    # Use an absolute path, so file names that already contain session_path are not joined with it a second time
+    session_path = os.path.abspath(session_path)
     verbose = kwargs.get('verbose', False) # Check if the user wants to show verbose output in the console
     UUID = kwargs.get('UUID', '') # Check if the user wants to add a UUID to the JV file name
     cmd_pars = kwargs.get('cmd_pars', None) # Check if the user wants to add additional command line parameters to the 
     force_multithreading = kwargs.get('force_multithreading', False) # Check if the user wants to force multithreading instead of using GNU parallel
     cmd_pars = kwargs.get('cmd_pars', None) # Check if the user wants to add additional command line parameters
-    # Check if the user wants to force the use of thread safe mode, necessary for Windows with parallel simulations
+    # Filesafe runs are the default on Windows, where they are necessary for parallel simulations
     if os.name == 'nt':  
-        threadsafe = kwargs.get('threadsafe', True) # Check if the user wants to force the use of threads instead of processes
+        threadsafe = kwargs.get('threadsafe', True) # Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)
     else:
-        threadsafe = kwargs.get('threadsafe', False) # Check if the user wants to force the use of threads instead of processes
+        threadsafe = kwargs.get('threadsafe', False) # Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)
 
     turnoff_autoTidy = kwargs.get('turnoff_autoTidy', None) # Check if the user wants to turn off the autoTidy function in SIMsalabim
     if turnoff_autoTidy is None: 
@@ -77,6 +87,10 @@ def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', va
     else:
         dum_str = ''
     
+    # An empty list would run no simulation at all, which is almost certainly a mistake
+    if G_fracs is not None and len(G_fracs) == 0:
+        return -1, 'G_fracs is empty, nothing to simulate. Use G_fracs = None to simulate the G_frac of the simulation setup.'
+
     # Define the command to be executed
     if G_fracs is None:
         # Update the filenames with the UUID
@@ -115,7 +129,7 @@ def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', va
             SS_JV_args = update_cmd_pars(SS_JV_args, cmd_pars)
 
         if threadsafe:
-            # Run the simulation in thread safe mode
+            # Run the simulation as a filesafe run
             result, message = utils_gen.run_simulation_filesafe('simss', SS_JV_args, session_path, run_mode = run_mode,verbose=verbose)
         else:
             result, message = utils_gen.run_simulation('simss',SS_JV_args,session_path,run_mode = run_mode,verbose=verbose)
@@ -153,8 +167,7 @@ def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', va
             SS_JV_args_list.append(dum_args)                             
                                        
         if parallel and len(G_fracs) > 1:
-            results = run_simulation_parallel('simss', SS_JV_args_list, session_path, max_jobs, force_multithreading=force_multithreading,verbose=verbose)
-            msg_list = ['' for i in range(len(results))]
+            results, msg_list = run_simulation_parallel('simss', SS_JV_args_list, session_path, max_jobs, force_multithreading=force_multithreading,verbose=verbose, return_messages=True)
         else:
             results, msg_list = [], []
             for dum_args in SS_JV_args_list:
@@ -183,12 +196,12 @@ def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', va
                 # for mess in msg_list:
                 #     print(mess)
             return 0, 'All JV simulations completed successfully'
-        elif all([(res == 0 or res == 95) for res in results]):
+        elif all([res in [0, 2, 95] for res in results]):
             if verbose and not run_mode:
-                print('All JV simulations completed successfully, but some had some points that did not converge\n')
+                print('All JV simulations completed successfully, but some auto stopped or had some points that did not converge\n')
                 for mess in msg_list:
                     print(mess)
-            return 0, 'All JV simulations completed successfully, but some had some points that did not converge'
+            return 0, 'All JV simulations completed successfully, but some auto stopped or had some points that did not converge'
         else:
             if verbose and not run_mode:
                 print('Some JV simulations failed\n')
@@ -196,7 +209,7 @@ def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', va
                     print(f'Simulation {i+1} failed with return code {res}')
 
             # get all results that are not 0
-            failed_results = [res for i, res in enumerate(results) if res != 0 and res != 95]
+            failed_results = [res for i, res in enumerate(results) if res not in [0, 2, 95]]
             # If there is only one failed result, return it with the error message
             # get only unique values in failed_results
             failed_results = list(set(failed_results))
@@ -205,7 +218,7 @@ def run_SS_JV(simss_device_parameters, session_path, JV_file_name = 'JV.dat', va
             else:
                 print(failed_results)
                 # if len(failed_results) > 1:
-                print(f"Multiple different errors occurred during the parallel simulations: {set([val for val in failed_results if val not in [0, 95, 3]])}. Returning error code 666.")
+                print(f"Multiple different errors occurred during the parallel simulations: {set([val for val in failed_results if val not in [0, 2, 95, 3]])}. Returning error code 666.")
                 return 666, utils_gen.error_message(666)
                 # else:
 
@@ -276,7 +289,7 @@ if __name__ == "__main__":
 
     # Define mappings for keys and variables
     key_action_map = {
-        'simsetup': lambda val: {'zimt_device_parameters': val},
+        'simsetup': lambda val: {'simss_device_parameters': val},
         'G_fracs': lambda val: {'G_fracs': val.split(',')}, # IMPORTANT: if multiple Gfracs are provided, they must be separated by a comma!!
         'JV_name': lambda val: {'JV_name': val},
         'Var_name': lambda val: {'Var_name': val},

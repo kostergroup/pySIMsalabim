@@ -86,16 +86,18 @@ def test_trPL_parallel():
             FWHM = 3E-9
             cmd_pars = [{'par': 'T', 'val': str(T)}]
             print('Running')
-            ret, mess = run_trPL_simu(zimt_device_parameters, session_path, lyr_idx, t_max, t_scale, t_step, t_pulse, FWHM, run_mode=False, output_file = 'trPL.dat', tj_name = 'tj.dat', UUID = ID, threadsafe=False, cmd_pars=cmd_pars)
+            ret, mess = run_trPL_simu(zimt_device_parameters, session_path, lyr_idx, t_max, t_scale, t_step, t_pulse, FWHM, run_mode=False, output_file = 'trPL.dat', tj_name = 'tj.dat', UUID = ID, threadsafe=True, cmd_pars=cmd_pars) # parallel runs on the same setup must be filesafe runs
+            return ret
 
         T_list = [ 295, 310]
         ID_list = [str(uuid.uuid4()) for i in range(len(T_list))] # To test parallel execution, we take T as parameters as it does not depend on the layers
 
-        Parallel(n_jobs=min(len(T_list),10))(delayed(run)(T,ID) for T,ID in zip(T_list,ID_list))
+        rets = Parallel(n_jobs=min(len(T_list),10))(delayed(run)(T,ID) for T,ID in zip(T_list,ID_list))
 
         sim.clean_all_output(session_path)
         sim.clean_up_output('trPL',session_path)
         sim.delete_folders('tmp',session_path)
+        assert all(ret == 0 for ret in rets), f'trPL parallel simulations failed with return codes {rets}'
     except Exception as e:
         print('Error:',e)
         raise e

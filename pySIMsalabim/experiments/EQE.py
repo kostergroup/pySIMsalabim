@@ -159,14 +159,16 @@ def run_EQE(simss_device_parameters, session_path, spectrum, lambda_min, lambda_
     int
         0 if the function runs successfully.
     """
+    # Use an absolute path, so file names that already contain session_path are not joined with it a second time
+    session_path = os.path.abspath(session_path)
     verbose = kwargs.get('verbose', False) # Check if the user wants to print messages to the console
     UUID = kwargs.get('UUID', '') # Check if the user wants to add a UUID to the JV file name
     cmd_pars = kwargs.get('cmd_pars', None) # Check if the user wants to add additional command line parameters to the simulation
     force_multithreading = kwargs.get('force_multithreading', False) # Check if the user wants to force multithreading instead of using GNU parallel 
     if os.name == 'nt':  
-        threadsafe = kwargs.get('threadsafe', True) # Check if the user wants to force the use of threads instead of processes
+        threadsafe = kwargs.get('threadsafe', True) # Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)
     else:
-        threadsafe = kwargs.get('threadsafe', False) # Check if the user wants to force the use of threads instead of processes
+        threadsafe = kwargs.get('threadsafe', False) # Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)
 
     turnoff_autoTidy = kwargs.get('turnoff_autoTidy', None) # Check if the user wants to turn off the autoTidy function in SIMsalabim
     if turnoff_autoTidy is None: 

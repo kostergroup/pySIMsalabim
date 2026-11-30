@@ -13,5 +13,7 @@ It contains a collection of Jupyter notebooks that demonstrate various features 
    /examples/CV.ipynb
    /examples/IMPS.ipynb
    /examples/trPL.ipynb
+   /examples/trSPV.ipynb
    /examples/DRT.ipynb
+   /examples/tandem.ipynb
 

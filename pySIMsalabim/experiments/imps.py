@@ -447,14 +447,16 @@ def run_IMPS_simu(zimt_device_parameters, session_path, f_min, f_max, f_steps, V
     string
         Return message to display on the UI, for both success and failed
     """
+    # Use an absolute path, so file names that already contain session_path are not joined with it a second time
+    session_path = os.path.abspath(session_path)
     verbose = kwargs.get('verbose', False) # Check if the user wants to see the console output
     UUID = kwargs.get('UUID', '') # Check if the user wants to add a UUID to the tj file name
     cmd_pars = kwargs.get('cmd_pars', None) # Check if the user wants to add additional command line parameters
-    # Check if the user wants to force the use of thread safe mode, necessary for Windows with parallel simulations
+    # Filesafe runs are the default on Windows, where they are necessary for parallel simulations
     if os.name == 'nt':
-        threadsafe = kwargs.get('threadsafe', True) # Check if the user wants to force the use of threads instead of processes
+        threadsafe = kwargs.get('threadsafe', True) # Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)
     else:
-        threadsafe = kwargs.get('threadsafe', False) # Check if the user wants to force the use of threads instead of processes
+        threadsafe = kwargs.get('threadsafe', False) # Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)
     
     turnoff_autoTidy = kwargs.get('turnoff_autoTidy', None) # Check if the user wants to turn off the autoTidy function in SIMsalabim
     if turnoff_autoTidy is None: 

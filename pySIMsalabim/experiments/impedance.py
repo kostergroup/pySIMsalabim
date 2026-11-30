@@ -115,7 +115,8 @@ def create_tVG_SS(V_0, G_frac, tVG_name, session_path):
     return retval, msg
 
 def create_tVG_tolDens(V_0, del_V, ini_timeFactor, f_min, f_max, G, tVG_name, session_path):
-    """ Creates the tVG file for the steady state simulation with only t 0 and V_0
+    """ Creates the tVG file for the short simulation used to determine the tolerance of the density solver (see get_tolDens):
+    a steady state at V_0 + del_V, then V_0, and one time step of ini_timeFactor/f_max at V_0 + del_V
 
     Parameters
     ----------
@@ -123,7 +124,13 @@ def create_tVG_tolDens(V_0, del_V, ini_timeFactor, f_min, f_max, G, tVG_name, se
         Voltage at t=0
     del_V : float
         Voltage step that is applied after t=0
-    G_frac : float
+    ini_timeFactor : float
+        Constant defining the size of the time step, del_t = ini_timeFactor/f_max
+    f_min : float
+        Minimum frequency (not used)
+    f_max : float
+        Maximum frequency
+    G : float
         Fractional light intensity
     tVG_name : string
         Name of the tVG file
@@ -132,6 +139,8 @@ def create_tVG_tolDens(V_0, del_V, ini_timeFactor, f_min, f_max, G, tVG_name, se
 
     Returns
     -------
+    integer
+        Value to indicate the result of the process
     string
         A message to indicate the result of the process
     """    
@@ -694,14 +703,16 @@ def run_impedance_simu(zimt_device_parameters, session_path, f_min, f_max, f_ste
     string
         Return message to display on the UI, for both success and failed
     """
+    # Use an absolute path, so file names that already contain session_path are not joined with it a second time
+    session_path = os.path.abspath(session_path)
     verbose = kwargs.get('verbose', False) # Check if the user wants to see the console output
     UUID = kwargs.get('UUID', '') # Check if the user wants to add a UUID to the tj file name
     cmd_pars = kwargs.get('cmd_pars', None) # Check if the user wants to add additional command line parameters
-    # Check if the user wants to force the use of thread safe mode, necessary for Windows with parallel simulations
+    # Filesafe runs are the default on Windows, where they are necessary for parallel simulations
     if os.name == 'nt':
-        threadsafe = kwargs.get('threadsafe', True) # Check if the user wants to force the use of threads instead of processes
+        threadsafe = kwargs.get('threadsafe', True) # Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)
     else:
-        threadsafe = kwargs.get('threadsafe', False) # Check if the user wants to force the use of threads instead of processes
+        threadsafe = kwargs.get('threadsafe', False) # Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)
     
     turnoff_autoTidy = kwargs.get('turnoff_autoTidy', None) # Check if the user wants to turn off the autoTidy function in SIMsalabim
     if turnoff_autoTidy is None: 
@@ -731,7 +742,7 @@ def run_impedance_simu(zimt_device_parameters, session_path, f_min, f_max, f_ste
             var_file_base, var_file_ext = os.path.splitext(varFile)
             varFile = var_file_base + dum_str + var_file_ext
             varFile = os.path.join(session_path,varFile)
-    # varFile = 'none' # we don't use a var file for the hysteresis JV simulation
+    # varFile = 'none' # we don't use a var file for the impedance simulation
 
     ##############################################################################
     # If the voltage is set to Voc, firstly compute its value

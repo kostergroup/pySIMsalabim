@@ -1,7 +1,7 @@
 """Functions for processing the device parameters"""
 ######### Package Imports #########################################################################
 
-import os, sys, shutil, random, re
+import os, sys, shutil, random, re, copy
 import numpy as np
 import pandas as pd
 
@@ -155,7 +155,16 @@ def store_file_names(dev_par, sim_type, dev_par_name, layers, run_mode = False):
     layers : List
         List with all the layers in the device
     run_mode : bool, optional
-        indicate whether the script is in 'web' mode (True) or standalone mode (False). Used to control the console output, by default True
+        If True (user interface), return the file names of both simss and zimt in one tuple, including the generation profile. 
+        If False, return only the file names relevant for sim_type, by default False
+
+    Returns
+    -------
+    tuple
+        With run_mode = True: (LayersFiles, opticsFiles, genProfile, traps_int, traps_bulk, expJV, varFile, logFile, JVFile, scParsFile, tVGFile, tJFile).
+        With run_mode = False and sim_type 'simss': (LayersFiles, opticsFiles, traps_int, traps_bulk, expJV, varFile, logFile, JVFile, scParsFile).
+        With run_mode = False and sim_type 'zimt': (LayersFiles, opticsFiles, traps_int, traps_bulk, tVGFile, varFile, logFile, tJFile).
+        LayersFiles, opticsFiles, traps_int and traps_bulk are lists of file names, the others are single file names ('none' if not used).
     """
     
     # make sure sim_type is simss or zimt
@@ -308,53 +317,6 @@ def store_file_names(dev_par, sim_type, dev_par_name, layers, run_mode = False):
             return LayersFiles, opticsFiles, traps_int, traps_bulk, tVGFile, varFile, logFile, tJFile
 
 
-def devpar_read_from_txt(fp):
-    """Read the opened .txt file line by line and store all in a List.
-
-    Parameters
-    ----------
-    fp : TextIOWrapper
-        filepointer to the opened .txt file.
-
-    Returns
-    -------
-    List
-        List with nested lists for all parameters in all sections.
-    """
-    index = 0
-    # Reserve the first element of the list for the top/header description
-    dev_par_object = [['Description']]
-
-    # All possible section headers
-    section_list = ['General', 'Layers', 'Contacts', 'Optics', 'Numerical Parameters', 'Voltage range of simulation', 'User interface','Mobilities', 'Interface-layer-to-right', 'Ions', 'Generation and recombination', 'Bulk trapping']
-    for line in fp:
-        # Read all lines from the file
-        if line.startswith('**'):
-        # Left adjusted comment
-            comm_line = line.replace('*', '').strip()
-            if (comm_line in section_list):  # Does the line match a section name
-                # New section, add element to the main list
-                dev_par_object.append([comm_line])
-                index += 1
-            else:
-                # A left-adjusted comment, add with 'comm' flag to current element
-                dev_par_object[index].append(['comm', comm_line])
-        elif line.strip() == '':
-        # Empty line, ignore and do not add to dev_par_object
-            continue
-        else:
-        # Line is either a parameter or leftover comment.
-            par_line = line.split('*')
-            if '=' in par_line[0]:  # Line contains a parameter
-                par_split = par_line[0].split('=')
-                par = ['par', par_split[0].strip(), par_split[1].strip(),par_line[1].strip()]
-                dev_par_object[index].append(par)
-            else:
-                # leftover (*) comment. Add to the description of the last added parameter
-                dev_par_object[index][-1][3] = dev_par_object[index][-1][3] + \
-                    "*" + par_line[1].strip()
-    return dev_par_object
-
 def devpar_write_to_txt(dev_par_object):
     """Convert the List object into a single string. Formatted to the device_parameter definition
 
@@ -439,7 +401,7 @@ def devpar_write_to_txt(dev_par_object):
     return par_file
 
 def get_inputFile_from_cmd_pars(sim_type, cmd_pars):
-    """Get the input file name from the command line parameters except the layer files
+    """Get the command line parameters that set an input file, except the layer files
 
     Parameters
     ----------
@@ -447,13 +409,11 @@ def get_inputFile_from_cmd_pars(sim_type, cmd_pars):
         Which type of simulation to run: simss or zimt
     cmd_pars : List
         List with the command line parameters
-    except_layers : bool, optional
-        If True, the layer files are excluded from the list, by default True
 
     Returns
     -------
-    string
-        The name of the input file
+    List
+        List of dict (par, val keys) with the command line parameters that set an input file
     """
     input_files, newlayers = [], []
     # make sure sim_type is simss or zimt
@@ -499,7 +459,8 @@ def get_inputFile_from_cmd_pars(sim_type, cmd_pars):
             if cmd_par['par'].endswith('File') and not cmd_par['par'] in ignore_output_files:
                 input_files.append(cmd_par)
             
-            if cmd_par['par'] == 'genProfile' and (cmd_par['val'] != 'calc' or cmd_par['val'] != 'none'):
+            # 'calc' and 'none' are keywords, any other value is the name of a generation profile file
+            if cmd_par['par'] == 'genProfile' and (cmd_par['val'] != 'calc' and cmd_par['val'] != 'none'):
                 input_files.append(cmd_par)
 
             # for layer parameters split the cmd_pars[par] after .
@@ -525,8 +486,8 @@ def get_inputFile_from_layer(layer, session_path):
 
     Returns
     -------
-    string
-        The name of the input file
+    List
+        List with the parameters of the layer file that set an input file, each in the format ['par', name, value, comment]
     """
     # read the layer file
     with open(os.path.join(session_path, layer[2]), encoding='utf-8') as fp:
@@ -592,7 +553,8 @@ def make_basename_file_cmd_pars(cmd_pars,except_output_files = True):
         if cmd_par['par'].startswith('l') and cmd_par['par'][1:].isdigit():
             cmd_pars[idx]['val'] = os.path.basename(cmd_par['val'])
 
-        if cmd_par['par'].startswith('nk'):
+        # nk files of the setup (e.g. nkBE) and of a layer (e.g. l2.nkLayer)
+        if cmd_par['par'].split('.')[-1].startswith('nk'):
             cmd_pars[idx]['val'] = os.path.basename(cmd_par['val'])
 
         if cmd_par['par'] == 'spectrum':
@@ -612,8 +574,8 @@ def make_basename_input_files(filename, updateFile = True):
 
     Returns
     -------
-    List
-        List with the updated layer parameters
+    List or None
+        List with the updated layer parameters if updateFile is False, otherwise None
     """    
     # read the layer file
     with open(filename, encoding='utf-8') as fp:
@@ -642,6 +604,68 @@ def make_basename_input_files(filename, updateFile = True):
         return layer_par
 
 
+def apply_overrides(dev_par, layers, simulation_setup, cmd_pars, folder):
+    """Get the effective parameters of a run: the simulation setup and layer files with the overrides in cmd_pars applied.
+    An override of a layer file (e.g. l2) replaces that layer, an override of a layer parameter (e.g. l2.nkLayer) changes
+    the parameter of that layer and any other override (e.g. genProfile) changes the parameter in the simulation setup.
+    The input objects are not modified.
+
+    Parameters
+    ----------
+    dev_par : dict
+        Device parameters as returned by load_device_parameters
+    layers : List
+        Layers as returned by load_device_parameters
+    simulation_setup : string
+        Name of the simulation setup file (key in dev_par)
+    cmd_pars : List
+        List of dict with the overrides
+    folder : string
+        Folder from which layer files set with an override are read
+
+    Returns
+    -------
+    dict, List
+        The effective device parameters and layers
+    """
+    dev_par = copy.deepcopy(dev_par)
+    layers = copy.deepcopy(layers)
+
+    def set_par(file_par, name, val):
+        for section in file_par:
+            for param in section[1:]:
+                if isinstance(param, list) and param[0] == 'par' and param[1] == name:
+                    param[2] = val
+
+    # Layer files first, so that the layer parameter overrides are applied to the right file
+    for cmd_par in cmd_pars:
+        match = re.fullmatch(r'l(\d+)', cmd_par['par'])
+        if match:
+            idx, layer_file = int(match.group(1)), cmd_par['val']
+            if layer_file not in dev_par:
+                with open(os.path.join(folder, os.path.basename(layer_file)), encoding='utf-8') as fp:
+                    dev_par[layer_file] = devpar_read_from_txt(fp)
+            if idx < len(layers):
+                layers[idx][2] = layer_file
+            else:
+                layers.append(['par', f'l{idx}', layer_file, f'parameter file for layer {idx}'])
+            set_par(dev_par[simulation_setup], f'l{idx}', layer_file)
+
+    for cmd_par in cmd_pars:
+        par = cmd_par['par']
+        if par == 'dev_par_file' or re.fullmatch(r'l\d+', par):
+            continue
+        match = re.fullmatch(r'l(\d+)\.(.+)', par)
+        if match:
+            idx = int(match.group(1))
+            if idx < len(layers):
+                # Note: if several layers use the same file, the override is seen by all of them here
+                set_par(dev_par[layers[idx][2]], match.group(2), cmd_par['val'])
+        else:
+            set_par(dev_par[simulation_setup], par, cmd_par['val'])
+
+    return dev_par, layers
+
 def get_par_from_dev_par(dev_par, par_name):
     """Get the parameter from the device parameters
 
@@ -665,6 +689,7 @@ def get_par_from_dev_par(dev_par, par_name):
 def ReadParameterFile(path2file):
     """Get all the parameters from the 'Device_parameters.txt' file
     for SIMsalabim and ZimT
+
     Parameters
     ----------
     path2file : str
@@ -794,7 +819,8 @@ def create_block_layer(session_path, dev_pars, layers, block_layer_file = 'Block
 
     Returns
     -------
-    None
+    dict
+        The device parameters, with the parameters of the blocking layer added under the key block_layer_file
     
     '''
 
@@ -940,8 +966,8 @@ def create_contactless_device(session_path, simulation_setup, block_layer_file =
 
     int
         0 if the contactless device was created successfully, 1 if there was an error
-    dict
-        Updated dictionary with the command line parameters
+    List
+        Updated list of dict with the command line parameters (layer indices shifted by 1 and the contactless parameters added)
     str
         Name of the blocking layer file
 
@@ -1003,7 +1029,7 @@ def create_contactless_device(session_path, simulation_setup, block_layer_file =
     return 0, cmd_pars, block_layer_file
 
 def update_logFile(session_path, logFile = 'log.txt'):
-    ''' Update the log file to add a line after the line 'Reading in of parameters:' 
+    ''' Update the log file to add a line before the line 'Reading in of parameters:' 
     to indicate that a contactless device has been simulated and that the indices of the layers 
     have been shifted by 1 for the set command line parameters.
 
@@ -1030,7 +1056,7 @@ def update_logFile(session_path, logFile = 'log.txt'):
         
         for i, line in enumerate(lines):
             if line.strip() == 'Reading in of parameters:':
-                # Add a new line after this line with the current date and time
+                # Insert the note before this line
                 lines.insert(i, f'\nSimulated a contactless device. Note that the indices of the layers have been shifted by 1 for the set command line parameters. \n')
                 break
         
@@ -1058,7 +1084,7 @@ def revert_simulation_setup(dev_pars, session_path, simulation_setup):
     Returns
     -------
     int
-        Number of layers in the device after reverting the simulation setup file
+        Number of layers in the device before reverting the simulation setup file, i.e. including the two blocking layers
     
     '''
     for section in dev_pars[simulation_setup]:
@@ -1100,7 +1126,7 @@ def format_output_files(session_path, simulation_type, num_layers, JV_file='JV.d
     simulation_type : str
         Type of simulation: 'simss' or 'zimt'
     num_layers : int
-        Number of layers in the device after reverting the simulation setup file
+        Number of layers of the simulated device, i.e. including the two blocking layers (first and last layer)
     JV_file : str
         Name of the JV file
     tJ_file : str
@@ -1111,6 +1137,7 @@ def format_output_files(session_path, simulation_type, num_layers, JV_file='JV.d
     Returns
     -------
     None
+        The output files are updated in place
 
     '''
     # Init data_JV_tJ as empty dataframe
@@ -1200,10 +1227,14 @@ def format_output_files(session_path, simulation_type, num_layers, JV_file='JV.d
     # data_Var.to_csv(os.path.join(session_path, Var_file), sep=' ', index=False, float_format='%.11e')
 
 
-def process_output_contactless(session_path, simulation_setup, simulation_type, format_output=True, clean_simulation_setup=True, JV_file = 'JV.dat', tJ_file='tJ.dat', Var_file='Var.dat', block_layer_file='Block.txt'):
+def process_output_contactless(session_path, simulation_setup, simulation_type, format_output=True, clean_simulation_setup=True, JV_file = 'JV.dat', tJ_file='tJ.dat', Var_file='Var.dat', block_layer_file='Block.txt', log_file='log.txt'):
     ''' Process the output files for a contactless device simulation. The log file is always updated.
-     If format_output = True, the simulation setup is reverted to its original state, 
-     and the output files are formatted to remove any data related to the blocking layers.
+     If clean_simulation_setup = True and the simulation setup in the session folder contains the blocking layers,
+     the simulation setup is reverted to its original state and the blocking layer file is removed.
+     If format_output = True, the output files are formatted to remove any data related to the blocking layers.
+
+     The simulation setup in the session folder does not contain the blocking layers after a filesafe run, which converts
+     the device inside its sandbox only. The output files always do, so they are formatted in the same way.
 
     Parameters
     ----------
@@ -1214,7 +1245,9 @@ def process_output_contactless(session_path, simulation_setup, simulation_type, 
     simulation_type : str
         Type of simulation: 'simss' or 'zimt'
     format_output : bool
-        If True, the simulation setup is reverted to its original state and the output files are formatted
+        If True, the output files are formatted to remove the data of the blocking layers
+    clean_simulation_setup : bool
+        If True, the simulation setup is reverted to its original state and the blocking layer file is removed, by default True
     JV_file : str
         Name of the JV file
     tJ_file : str
@@ -1223,33 +1256,35 @@ def process_output_contactless(session_path, simulation_setup, simulation_type, 
         Name of the Var file
     block_layer_file : str
         Name of the blocking layer file
+    log_file : str
+        Name of the log file, by default 'log.txt'
 
     Returns
     -------
     None
-    
+        The log file, the output files and (if clean_simulation_setup) the simulation setup are updated in place
+
     '''
-    returncode_logFile = update_logFile(session_path, 'log.txt')
+    returncode_logFile = update_logFile(session_path, log_file)
 
     if returncode_logFile == 1:
         print(f'Warning: could not find log file in {session_path}. Skipping update of log file.')
 
+    dev_pars,layers = load_device_parameters(session_path, simulation_setup)
+
+    # Check whether the simulation setup in the session folder contains the blocking layers (first and last layer)
+    setup_converted = len(layers) > 2 and layers[1][2] == block_layer_file and layers[-1][2] == block_layer_file
+    # Number of layers of the simulated device, i.e. including the blocking layers
+    num_layers = len(layers)-1 if setup_converted else len(layers)+1 # Subtract 1 for the simulation setup, add 2 blocking layers
+
+    if clean_simulation_setup and setup_converted:
+        # Revert simulation setup to original state by removing the blocking layers and updating the layer indices
+        revert_simulation_setup(dev_pars, session_path, simulation_setup)
+
+        # remove the blocking layer file
+        if os.path.exists(os.path.join(session_path, block_layer_file)):
+            os.remove(os.path.join(session_path, block_layer_file))
+
     if format_output:
-        dev_pars,layers = load_device_parameters(session_path, simulation_setup)
-        num_layers = len(layers)-1 # Subtract 1 for the simulation setup
-
-        if clean_simulation_setup:
-            # Only clean everything when specified by the user. Otherwise issues arise when calling this function multiple times
-            # dev_pars,layers = load_device_parameters(session_path, simulation_setup)
-
-            # Revert simulation setup to original state by removing the blocking layers and updating the layer indices
-            num_layers = revert_simulation_setup(dev_pars, session_path, simulation_setup)
-
-            # remove the blocking layer file
-            if os.path.exists(os.path.join(session_path, block_layer_file)):
-                os.remove(os.path.join(session_path, block_layer_file))
-            else:
-                print(f'Warning: could not find blocking layer file {block_layer_file} in {session_path}. Skipping removal of blocking layer file.')
-
         # Format the output files to remove any data related to the blocking layers
         format_output_files(session_path, simulation_type, num_layers, JV_file, tJ_file, Var_file)

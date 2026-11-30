@@ -60,10 +60,26 @@ pySIMsalabim.experiments.imps module
    :show-inheritance:
    :undoc-members:
 
+pySIMsalabim.experiments.tandem module
+--------------------------------------
+
+.. automodule:: pySIMsalabim.experiments.tandem
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 pySIMsalabim.experiments.trPL module
 ------------------------------------
 
 .. automodule:: pySIMsalabim.experiments.trPL
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+pySIMsalabim.experiments.trSPV module
+-------------------------------------
+
+.. automodule:: pySIMsalabim.experiments.trSPV
    :members:
    :show-inheritance:
    :undoc-members:

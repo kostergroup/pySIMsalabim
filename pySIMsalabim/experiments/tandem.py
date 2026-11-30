@@ -20,7 +20,7 @@ def extract_parameter_value(dev_par, section_name, parameter_name):
     """Helper function to extract a numeric parameter value from a section of the parameter object of SIMsalabim (of 1 file).
     
     Parameters:
-    ----------
+    -----------
     dev_par : list
         The parameter object of SIMsalabim of 1 file (simuation setup or device parameter file)
     section_name : str
@@ -44,7 +44,7 @@ def get_W_F(dev_par_sub, layers, simulationSetupSubcell, subcellIdx):
     """ Get the work function of the recombination contact for the specified subcell as if it would be Ohmic.
 
     Parameters:
-    ----------
+    -----------
     dev_par_sub : dict
         The device parameters dictionary loaded from the main tandem simulation setup.
     layers : list
@@ -95,7 +95,7 @@ def get_genProf_tandem(sim_setup_tandem, session_path, genProf = 'calc', cleanup
     """ Get the generation profile for the complete tandem device by running a SIMsalabim simulation with the specified parameters.
 
     Parameters:
-    ----------
+    -----------
     sim_setup_tandem : string
         The path to the simulation setup file for the tandem
     session_path : string
@@ -185,7 +185,7 @@ def split_genProf_tandem(data_Var_filt, lid_sub1_end, lid_sub2_start):
     """ Split the generation profile data into two parts for subcell 1 and subcell 2 based on the provided layer indices.
 
     Parameters
-    ----------
+    -----------
     data_Var_filt : pandas.DataFrame
         A DataFrame containing the filtered generation profile data with columns 'x', 'G_ehp', and 'lid'.
     lid_sub1_end : int
@@ -216,7 +216,7 @@ def write_genProf_subcells(genProf1, genProf2, session_path,filename_sub1='genPr
     """ Write the generation profile data for subcell 1 and subcell 2 to text files.
     
     Parameters
-    ----------
+    -----------
     genProf1 : pandas.DataFrame
         DataFrame containing x, G_ehp, and lid for subcell 1.
     genProf2 : pandas.DataFrame
@@ -258,7 +258,7 @@ def create_simulation_setup_subcell(session_path, sim_setup_tandem, genProf_sub1
     """ Create the simulation setup files for subcell 1 and subcell 2 based on the main tandem simulation setup to run them independently.
     
     Parameters
-    ----------
+    -----------
     session_path : str
         The path to the session directory where the simulation setup files will be saved.
     sim_setup_tandem : str
@@ -296,7 +296,7 @@ def create_simulation_setup_subcell(session_path, sim_setup_tandem, genProf_sub1
         """ Update the simulation setup parameters for a subcell based on the provided generation profile and layer slice.
         
         Parameters
-        ----------
+        -----------
         dev_par : dict
             The device parameters dictionary loaded from the main tandem simulation setup.
         sim_setup_tandem : str
@@ -453,6 +453,8 @@ def run_subcells(session_path, output_subcell1, output_subcell2, cmd_pars_sub1=N
     tuple
         A tuple containing the return code, JV output file path, Var output file path, and log output file path for subcell 2.
     """
+    # Use an absolute path, so file names that already contain session_path are not joined with it a second time
+    session_path = os.path.abspath(session_path)
 
     # Extract the output file paths for each subcell
     simulation_setup_sub1, JVFile_sub1, VarFile_sub1, logFile_sub1 = output_subcell1
@@ -956,6 +958,8 @@ def run_tandem_simu( sim_setup_tandem, session_path, lid_sub1_end, lid_sub2_star
     int
         The return code of the simulation.
     """
+    # Use an absolute path, so file names that already contain session_path are not joined with it a second time
+    session_path = os.path.abspath(session_path)
 
     UUID = kwargs.get('UUID', '') # Check if the user wants to add a UUID to the tj file name
     cmd_pars = kwargs.get('cmd_pars', None) # Check if the user wants to add additional command line parameters
@@ -1117,12 +1121,12 @@ if __name__ == "__main__":
     ## Notes
     ## - The command line arguments are optional and can be provided in any order
     ## - Each command line argument must be provided in the format -par_name value
-    ## - Possible arguments include all SIMsalabim parameters and Hysteresis JV specific parameters as listed before
+    ## - Possible arguments include all SIMsalabim parameters and tandem specific parameters as listed before
     ## - Special arguments
     ##   - sp : string
     ##     - The session path, i.e. the working directory for the simulation
     ##   - sim_setup_tandem : string
-    ##     - The name of the zimt simulation setup parameters file of the complete tandem
+    ##     - The name of the simss simulation setup parameters file of the complete tandem
     ##   - UUID : string
     ##     - An UUID to add to the simulation (output)
 

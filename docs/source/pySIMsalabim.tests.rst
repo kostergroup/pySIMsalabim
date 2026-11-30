@@ -84,10 +84,26 @@ pySIMsalabim.tests.test\_impedance module
    :show-inheritance:
    :undoc-members:
 
+pySIMsalabim.tests.test\_tandem module
+--------------------------------------
+
+.. automodule:: pySIMsalabim.tests.test_tandem
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 pySIMsalabim.tests.test\_trPL module
 ------------------------------------
 
 .. automodule:: pySIMsalabim.tests.test_trPL
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+pySIMsalabim.tests.test\_trSPV module
+-------------------------------------
+
+.. automodule:: pySIMsalabim.tests.test_trSPV
    :members:
    :show-inheritance:
    :undoc-members:
