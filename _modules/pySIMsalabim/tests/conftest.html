@@ -1,0 +1,395 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pySIMsalabim.tests.conftest &mdash; pySIMsalabim 1.05 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/rtd_sphinx_search.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=0c049bae" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8214e1ae"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../../../_static/js/rtd_search_config.js"></script>
+      <script src="../../../_static/js/rtd_sphinx_search.min.js"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/pySIMsalabim_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#additional-necessary-installs-for-the-drift-diffusion-software">Additional necessary installs for the drift-diffusion software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#testing">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#disclaimer">Disclaimer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/light_dep_JVs.html">Steady-state light-intensity dependent JV simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/hysteresis.html">Hysteresis JV simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/JV_sweep.html">JV sweep simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/EQE.html">External quantum efficiency (EQE) simulation of a solar cell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/impedance.html">Impedance simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/CV.html">Capacitance versus voltage simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/IMPS.html">Intensity-Modulated photocurrent Spectroscopy simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/trPL.html">trPL simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Notebook_Gallery.html">Notebooks gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">pySIMsalabim</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">pySIMsalabim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">pySIMsalabim.tests.conftest</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pySIMsalabim.tests.conftest</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""pytest hooks for the pySIMsalabim tests.</span>
+
+<span class="sd">Before the session, the test input files (sim_inputs/default) are brought to the SIMsalabim</span>
+<span class="sd">version and copied into SIMsalabim/SimSS and SIMsalabim/ZimT; after the session they are removed.</span>
+<span class="sd">See sim_inputs_setup.py for details.</span>
+
+<span class="sd">Parallel runs (needs pytest-xdist)::</span>
+
+<span class="sd">    pytest pySIMsalabim --parallel             # one worker per CPU, at most DEFAULT_MAX_JOBS</span>
+<span class="sd">    pytest pySIMsalabim --parallel --njobs 10  # 10 workers</span>
+
+<span class="sd">The tests write their inputs and outputs into SIMsalabim/SimSS and SIMsalabim/ZimT under fixed</span>
+<span class="sd">names (tj.dat, tVG.txt, ...) and clean these folders afterwards, so tests running at the same time</span>
+<span class="sd">in the same folder would overwrite or delete each other's files. Each worker therefore runs its</span>
+<span class="sd">tests in its own temporary copy of SIMsalabim (SimSS, ZimT and Data), made after the test inputs</span>
+<span class="sd">have been prepared and removed when the worker finishes. The tests find SIMsalabim from the</span>
+<span class="sd">current directory, so each worker changes into the folder that holds its copy.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">contextlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.sim_inputs_setup</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIMSALABIM_DIR</span><span class="p">,</span> <span class="n">TestInputsError</span><span class="p">,</span> <span class="n">cleanup_test_inputs</span><span class="p">,</span> <span class="n">prepare_test_inputs</span>
+
+<span class="c1"># Default number of workers for --parallel without --njobs (one per CPU, but not more than this)</span>
+<span class="n">DEFAULT_MAX_JOBS</span> <span class="o">=</span> <span class="mi">8</span>
+
+<span class="c1"># Folders of SIMsalabim copied for each parallel worker: the programs with their inputs, and the nk/spectrum data</span>
+<span class="n">WORKER_COPY_DIRS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'SimSS'</span><span class="p">,</span> <span class="s1">'ZimT'</span><span class="p">,</span> <span class="s1">'Data'</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="pytest_addoption">
+<a class="viewcode-back" href="../../../pySIMsalabim.tests.html#pySIMsalabim.tests.conftest.pytest_addoption">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_addoption</span><span class="p">(</span><span class="n">parser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Add the --parallel and --njobs options to pytest.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    parser : pytest.Parser</span>
+<span class="sd">        Parser of the pytest command line options</span>
+<span class="sd">    """</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">getgroup</span><span class="p">(</span><span class="s1">'pySIMsalabim'</span><span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">addoption</span><span class="p">(</span><span class="s1">'--parallel'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                    <span class="n">help</span><span class="o">=</span><span class="s1">'Run the tests in parallel with pytest-xdist. Each worker runs in its own copy of the SIMsalabim folder.'</span><span class="p">)</span>
+    <span class="n">group</span><span class="o">.</span><span class="n">addoption</span><span class="p">(</span><span class="s1">'--njobs'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">help</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Number of parallel workers for --parallel, by default the number of CPUs (at most </span><span class="si">{</span><span class="n">DEFAULT_MAX_JOBS</span><span class="si">}</span><span class="s1">).'</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_worker</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check whether this is a pytest-xdist worker process.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    config : pytest.Config</span>
+<span class="sd">        The pytest configuration</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        True in a pytest-xdist worker process</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s1">'workerinput'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_distributed</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Check whether this is the pytest-xdist controller, i.e. whether the tests are run by workers (--parallel or -n).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    config : pytest.Config</span>
+<span class="sd">        The pytest configuration</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        True in the pytest-xdist controller process</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="ow">not</span> <span class="n">_is_worker</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">getoption</span><span class="p">(</span><span class="s1">'dist'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">'no'</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'no'</span><span class="p">)</span> <span class="o">!=</span> <span class="s1">'no'</span>
+
+
+<div class="viewcode-block" id="pytest_cmdline_main">
+<a class="viewcode-back" href="../../../pySIMsalabim.tests.html#pySIMsalabim.tests.conftest.pytest_cmdline_main">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">hookimpl</span><span class="p">(</span><span class="n">tryfirst</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_cmdline_main</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Translate --parallel and --njobs into the pytest-xdist options, before pytest-xdist reads them.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    config : pytest.Config</span>
+<span class="sd">        The pytest configuration</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    None</span>
+<span class="sd">        None, so that pytest continues with the next pytest_cmdline_main implementation</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    pytest.UsageError</span>
+<span class="sd">        If --njobs is used without --parallel or is smaller than 1, or if pytest-xdist is not installed</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">_is_worker</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">njobs</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">getoption</span><span class="p">(</span><span class="s1">'njobs'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">njobs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">getoption</span><span class="p">(</span><span class="s1">'parallel'</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">pytest</span><span class="o">.</span><span class="n">UsageError</span><span class="p">(</span><span class="s1">'--njobs only works together with --parallel'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">njobs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">njobs</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">pytest</span><span class="o">.</span><span class="n">UsageError</span><span class="p">(</span><span class="s1">'--njobs must be at least 1'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">getoption</span><span class="p">(</span><span class="s1">'parallel'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="o">.</span><span class="n">pluginmanager</span><span class="o">.</span><span class="n">hasplugin</span><span class="p">(</span><span class="s1">'xdist'</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">pytest</span><span class="o">.</span><span class="n">UsageError</span><span class="p">(</span><span class="s1">'--parallel needs pytest-xdist: pip install pytest-xdist (or pip install -e .[dev])'</span><span class="p">)</span>
+        <span class="n">config</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">numprocesses</span> <span class="o">=</span> <span class="n">njobs</span> <span class="k">if</span> <span class="n">njobs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">min</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">,</span> <span class="n">DEFAULT_MAX_JOBS</span><span class="p">)</span>
+        <span class="n">config</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">dist</span> <span class="o">=</span> <span class="s1">'load'</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_terminal_access_factory</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a context manager that suspends pytest's capturing (stdin included), so the</span>
+<span class="sd">    interactive Updater can show its output and read the user's answers.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    config : pytest.Config</span>
+<span class="sd">        The pytest configuration</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    callable</span>
+<span class="sd">        Function that returns the context manager</span>
+<span class="sd">    """</span>
+    <span class="n">capman</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">pluginmanager</span><span class="o">.</span><span class="n">get_plugin</span><span class="p">(</span><span class="s1">'capturemanager'</span><span class="p">)</span>
+
+    <span class="nd">@contextlib</span><span class="o">.</span><span class="n">contextmanager</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">terminal_access</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">capman</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">yield</span>
+            <span class="k">return</span>
+        <span class="n">capman</span><span class="o">.</span><span class="n">suspend_global_capture</span><span class="p">(</span><span class="n">in_</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">yield</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">capman</span><span class="o">.</span><span class="n">resume_global_capture</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">terminal_access</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_prepare_inputs</span><span class="p">(</span><span class="n">session</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Prepare the test inputs (see prepare_test_inputs), and stop pytest if they cannot be prepared.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    session : pytest.Session</span>
+<span class="sd">        The pytest session</span>
+<span class="sd">    """</span>
+    <span class="c1"># Write through the terminal reporter: plain prints are captured by pytest at this stage</span>
+    <span class="n">reporter</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">pluginmanager</span><span class="o">.</span><span class="n">get_plugin</span><span class="p">(</span><span class="s1">'terminalreporter'</span><span class="p">)</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">reporter</span><span class="o">.</span><span class="n">write_line</span> <span class="k">if</span> <span class="n">reporter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">print</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">prepare_test_inputs</span><span class="p">(</span><span class="n">log</span><span class="o">=</span><span class="n">log</span><span class="p">,</span> <span class="n">terminal_access</span><span class="o">=</span><span class="n">_terminal_access_factory</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">config</span><span class="p">))</span>
+    <span class="k">except</span> <span class="n">TestInputsError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">cleanup_test_inputs</span><span class="p">()</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">returncode</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="pytest_sessionstart">
+<a class="viewcode-back" href="../../../pySIMsalabim.tests.html#pySIMsalabim.tests.conftest.pytest_sessionstart">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">hookimpl</span><span class="p">(</span><span class="n">wrapper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_sessionstart</span><span class="p">(</span><span class="n">session</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Prepare the test inputs at the start of the session, except in pytest-xdist workers.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    session : pytest.Session</span>
+<span class="sd">        The pytest session</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    object</span>
+<span class="sd">        The result of the other pytest_sessionstart implementations</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">_is_worker</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">config</span><span class="p">):</span>
+        <span class="c1"># A worker uses its own copy of SIMsalabim, made by the _worker_simsalabim_copy fixture</span>
+        <span class="k">return</span> <span class="p">(</span><span class="k">yield</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">_is_distributed</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">config</span><span class="p">):</span>
+        <span class="c1"># Prepare the inputs before pytest-xdist starts the workers (in its own sessionstart hook), as they copy them</span>
+        <span class="n">_prepare_inputs</span><span class="p">(</span><span class="n">session</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="k">yield</span><span class="p">)</span>
+    <span class="c1"># Wrapper: the code after `yield` runs once every other sessionstart hook is done, i.e. after</span>
+    <span class="c1"># the terminal reporter has printed the session header and before collection / the first test.</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">yield</span>
+    <span class="n">_prepare_inputs</span><span class="p">(</span><span class="n">session</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="pytest_sessionfinish">
+<a class="viewcode-back" href="../../../pySIMsalabim.tests.html#pySIMsalabim.tests.conftest.pytest_sessionfinish">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_sessionfinish</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">exitstatus</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Remove the test inputs at the end of the session, except in pytest-xdist workers.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    session : pytest.Session</span>
+<span class="sd">        The pytest session</span>
+<span class="sd">    exitstatus : int</span>
+<span class="sd">        The exit status of pytest</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_worker</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">config</span><span class="p">):</span>
+        <span class="n">cleanup_test_inputs</span><span class="p">()</span></div>
+
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s1">'session'</span><span class="p">,</span> <span class="n">autouse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_worker_simsalabim_copy</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""In a pytest-xdist worker, run the tests in a private copy of SIMsalabim (see the module docstring).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    request : pytest.FixtureRequest</span>
+<span class="sd">        The fixture request</span>
+
+<span class="sd">    Yields</span>
+<span class="sd">    ------</span>
+<span class="sd">    None</span>
+<span class="sd">        Control returns to pytest while the tests of the worker run in the copy</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_worker</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">config</span><span class="p">):</span>
+        <span class="k">yield</span>
+        <span class="k">return</span>
+
+    <span class="n">worker_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">workerinput</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'workerid'</span><span class="p">,</span> <span class="s1">'gw'</span><span class="p">)</span>
+    <span class="n">worker_root</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="sa">f</span><span class="s1">'pySIMsalabim_tests_</span><span class="si">{</span><span class="n">worker_id</span><span class="si">}</span><span class="s1">_'</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">WORKER_COPY_DIRS</span><span class="p">:</span>
+        <span class="n">src</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SIMSALABIM_DIR</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+            <span class="c1"># Skip the sandboxes of filesafe runs that may have been left in the shared folders</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copytree</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">worker_root</span><span class="p">,</span> <span class="s1">'SIMsalabim'</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">symlinks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                            <span class="n">ignore</span><span class="o">=</span><span class="n">shutil</span><span class="o">.</span><span class="n">ignore_patterns</span><span class="p">(</span><span class="s1">'tmp_*'</span><span class="p">))</span>
+
+    <span class="n">old_cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">worker_root</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">old_cwd</span><span class="p">)</span>
+        <span class="c1"># joblib's default backend (loky) keeps its worker processes alive after Parallel returns. They were started</span>
+        <span class="c1"># in the worker copy, and Windows cannot delete a folder that is the current directory of a running process.</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">joblib.externals.loky</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_reusable_executor</span>
+            <span class="n">get_reusable_executor</span><span class="p">()</span><span class="o">.</span><span class="n">shutdown</span><span class="p">(</span><span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">worker_root</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, 2025, 2024, Vincent M. Le Corre, Sander Heester, Fransien Elhorst, Joshua Luke Edmundson, L. Jan Anton Koster.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

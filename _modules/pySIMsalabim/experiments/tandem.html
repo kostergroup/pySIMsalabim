@@ -1,0 +1,1374 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pySIMsalabim.experiments.tandem &mdash; pySIMsalabim 1.05 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/rtd_sphinx_search.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=0c049bae" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8214e1ae"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../../../_static/js/rtd_search_config.js"></script>
+      <script src="../../../_static/js/rtd_sphinx_search.min.js"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/pySIMsalabim_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#additional-necessary-installs-for-the-drift-diffusion-software">Additional necessary installs for the drift-diffusion software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#testing">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#disclaimer">Disclaimer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/light_dep_JVs.html">Steady-state light-intensity dependent JV simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/hysteresis.html">Hysteresis JV simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/JV_sweep.html">JV sweep simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/EQE.html">External quantum efficiency (EQE) simulation of a solar cell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/impedance.html">Impedance simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/CV.html">Capacitance versus voltage simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/IMPS.html">Intensity-Modulated photocurrent Spectroscopy simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/trPL.html">trPL simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Notebook_Gallery.html">Notebooks gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">pySIMsalabim</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">pySIMsalabim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">pySIMsalabim.experiments.tandem</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pySIMsalabim.experiments.tandem</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Perform steady-state JV tandem simulations"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="nn">os</span>
+
+<span class="k">try</span> <span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pySIMsalabim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sim</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="c1"># Add the parent directory to the system path</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s1">'../..'</span><span class="p">)))</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pySIMsalabim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sim</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">general</span> <span class="k">as</span> <span class="n">utils_gen</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">device_parameters</span> <span class="k">as</span> <span class="n">utils_devpar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.utils.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">update_cmd_pars</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.plots</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_def</span> 
+
+<div class="viewcode-block" id="extract_parameter_value">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.extract_parameter_value">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_parameter_value</span><span class="p">(</span><span class="n">dev_par</span><span class="p">,</span> <span class="n">section_name</span><span class="p">,</span> <span class="n">parameter_name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Helper function to extract a numeric parameter value from a section of the parameter object of SIMsalabim (of 1 file).</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">    -----------</span>
+<span class="sd">    dev_par : list</span>
+<span class="sd">        The parameter object of SIMsalabim of 1 file (simuation setup or device parameter file)</span>
+<span class="sd">    section_name : str</span>
+<span class="sd">        The name of the section from which to extract the parameter</span>
+<span class="sd">    parameter_name : str</span>
+<span class="sd">        The name of the parameter to extract</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    -------</span>
+<span class="sd">    float or None</span>
+<span class="sd">        The value of the extracted parameter, or None if the parameter is not found</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">dev_par</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">section</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">section_name</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">subsection</span> <span class="ow">in</span> <span class="n">section</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+                <span class="k">if</span> <span class="n">subsection</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">parameter_name</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">subsection</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="c1"># Return the value as a float, so specific for numeric parameters</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="get_W_F">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.get_W_F">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_W_F</span><span class="p">(</span><span class="n">dev_par_sub</span><span class="p">,</span> <span class="n">layers</span><span class="p">,</span> <span class="n">simulationSetupSubcell</span><span class="p">,</span> <span class="n">subcellIdx</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Get the work function of the recombination contact for the specified subcell as if it would be Ohmic.</span>
+
+<span class="sd">    Parameters:</span>
+<span class="sd">    -----------</span>
+<span class="sd">    dev_par_sub : dict</span>
+<span class="sd">        The device parameters dictionary loaded from the main tandem simulation setup.</span>
+<span class="sd">    layers : list</span>
+<span class="sd">        A list of layers in the tandem device.</span>
+<span class="sd">    simulationSetupSubcell : str</span>
+<span class="sd">        The name of the simulation setup file for the subcell.</span>
+<span class="sd">    subcellIdx : int</span>
+<span class="sd">        The index of the subcell for which to get the work function, to determine which work function to calculate</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        The work function value for the specified subcell.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># Initialize variables for the work function and layer index based on the subcell index</span>
+    <span class="k">if</span> <span class="n">subcellIdx</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">W_F_fixed_type</span> <span class="o">=</span> <span class="s1">'W_L'</span>
+        <span class="n">W_F_lid</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">subcellIdx</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">W_F_fixed_type</span> <span class="o">=</span> <span class="s1">'W_R'</span>
+        <span class="n">W_F_lid</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+    
+    <span class="c1"># Extract the fixed work function value and the conduction and valence band energiesof of either the first or last layer of the subcell, depending on the subcell index</span>
+    <span class="n">W_F_fixed_val</span> <span class="o">=</span> <span class="n">extract_parameter_value</span><span class="p">(</span><span class="n">dev_par_sub</span><span class="p">[</span><span class="n">simulationSetupSubcell</span><span class="p">],</span> <span class="s1">'Contacts'</span><span class="p">,</span> <span class="n">W_F_fixed_type</span><span class="p">)</span>
+    <span class="n">E_c_start</span> <span class="o">=</span> <span class="n">extract_parameter_value</span><span class="p">(</span><span class="n">dev_par_sub</span><span class="p">[</span><span class="n">layers</span><span class="p">[</span><span class="n">W_F_lid</span><span class="p">][</span><span class="mi">2</span><span class="p">]],</span> <span class="s1">'General'</span><span class="p">,</span> <span class="s1">'E_c'</span><span class="p">)</span>
+    <span class="n">E_v_sub1</span> <span class="o">=</span> <span class="n">extract_parameter_value</span><span class="p">(</span><span class="n">dev_par_sub</span><span class="p">[</span><span class="n">layers</span><span class="p">[</span><span class="n">W_F_lid</span><span class="p">][</span><span class="mi">2</span><span class="p">]],</span> <span class="s1">'General'</span><span class="p">,</span> <span class="s1">'E_v'</span><span class="p">)</span>
+
+    <span class="c1"># Determine whether we are dealing with an ETL or HTL, to properly align the Work function on the other side</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">W_F_fixed_val</span> <span class="o">-</span> <span class="n">E_c_start</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">W_F_fixed_val</span> <span class="o">-</span> <span class="n">E_v_sub1</span><span class="p">):</span>
+        <span class="n">typeTL</span> <span class="o">=</span> <span class="s1">'ETL'</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">typeTL</span> <span class="o">=</span> <span class="s1">'HTL'</span>
+
+    <span class="c1"># Get the conduction and valence band energies of the layer on the other side of the subcell</span>
+    <span class="n">E_c_end</span> <span class="o">=</span> <span class="n">extract_parameter_value</span><span class="p">(</span><span class="n">dev_par_sub</span><span class="p">[</span><span class="n">layers</span><span class="p">[</span><span class="o">-</span><span class="n">W_F_lid</span><span class="p">][</span><span class="mi">2</span><span class="p">]],</span> <span class="s1">'General'</span><span class="p">,</span> <span class="s1">'E_c'</span><span class="p">)</span>
+    <span class="n">E_v_end</span> <span class="o">=</span> <span class="n">extract_parameter_value</span><span class="p">(</span><span class="n">dev_par_sub</span><span class="p">[</span><span class="n">layers</span><span class="p">[</span><span class="o">-</span><span class="n">W_F_lid</span><span class="p">][</span><span class="mi">2</span><span class="p">]],</span> <span class="s1">'General'</span><span class="p">,</span> <span class="s1">'E_v'</span><span class="p">)</span>
+
+    <span class="c1"># Depending on the type of transport layer, return the work function value as an ohmic contact</span>
+    <span class="k">if</span> <span class="n">typeTL</span> <span class="o">==</span> <span class="s1">'ETL'</span><span class="p">:</span>
+        <span class="n">W_F</span> <span class="o">=</span> <span class="n">E_v_end</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">W_F</span> <span class="o">=</span> <span class="n">E_c_end</span>
+
+    <span class="k">return</span> <span class="n">W_F</span></div>
+
+
+<div class="viewcode-block" id="get_genProf_tandem">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.get_genProf_tandem">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_genProf_tandem</span><span class="p">(</span><span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">genProf</span> <span class="o">=</span> <span class="s1">'calc'</span><span class="p">,</span> <span class="n">cleanupFiles</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">JVFile</span><span class="o">=</span><span class="s1">'JV.dat'</span><span class="p">,</span> <span class="n">varFile</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">logFile</span><span class="o">=</span><span class="s1">'log.txt'</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Get the generation profile for the complete tandem device by running a SIMsalabim simulation with the specified parameters.</span>
+
+<span class="sd">    Parameters:</span>
+<span class="sd">    -----------</span>
+<span class="sd">    sim_setup_tandem : string</span>
+<span class="sd">        The path to the simulation setup file for the tandem</span>
+<span class="sd">    session_path : string</span>
+<span class="sd">        The path to the session directory where the simulation will be run</span>
+<span class="sd">    genProf : string, optional</span>
+<span class="sd">        The generation profile to be used in the simulation, by default 'calc'</span>
+<span class="sd">    cleanupFiles : bool, optional</span>
+<span class="sd">        Whether to clean up the generated files after reading the generation profile, by default False</span>
+<span class="sd">    JVFile : str, optional</span>
+<span class="sd">        The filename for the JV output file, by default 'JV.dat'.</span>
+<span class="sd">    varFile : str, optional</span>
+<span class="sd">        The filename for the Var output file, by default 'none'.</span>
+<span class="sd">    logFile : str, optional</span>
+<span class="sd">        The filename for the log output file, by default 'log.txt'.</span>
+<span class="sd">    UUID : str, optional</span>
+<span class="sd">        A unique identifier to append to the filenames to avoid overwriting files, by default ''.</span>
+<span class="sd">    cmd_pars : list of dict, optional</span>
+<span class="sd">        A list of command line parameters to be passed to the SIMsalabim simulation, by default None.</span>
+<span class="sd">    </span>
+<span class="sd">    Returns:</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        The return code from the simulation, 0 indicates success, other values indicate failure</span>
+<span class="sd">    pandas.DataFrame or None</span>
+<span class="sd">        A DataFrame containing the filtered generation profile data with columns 'x', 'G_ehp', and 'lid', or None if the simulation failed to produce a valid generation profile</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># We need the Var file to get the generation profile, if the user did not specify a Var file, we will create a temporary one with a unique name based on the UUID if provided</span>
+    <span class="k">if</span> <span class="n">varFile</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span>
+        <span class="n">varFile</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'Var_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}</span><span class="s1">.dat'</span> <span class="k">if</span> <span class="n">UUID</span> <span class="o">!=</span> <span class="s1">''</span> <span class="k">else</span> <span class="s1">'Var.dat'</span>
+
+    <span class="c1"># Force several parameters to ensure that the simulation runs correctly for obtaining the generation profile</span>
+    <span class="n">tandemArgs</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'dev_par_file'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span> <span class="n">sim_setup_tandem</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'maxItSS'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="s1">'1'</span><span class="p">},</span> <span class="c1"># We only need one iteration to get the generation profile</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'genProfile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span> <span class="n">genProf</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'VarFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span> <span class="n">varFile</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'JVFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span> <span class="n">JVFile</span><span class="p">},</span> 
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'logFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span> <span class="n">logFile</span><span class="p">},</span> 
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'failureMode'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="s1">'1'</span><span class="p">},</span> <span class="c1"># We dont need convergence to get the generation profile</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'Vmin'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="s1">'0'</span><span class="p">},</span> <span class="c1"># We only need one voltage point</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'Vmax'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="s1">'0'</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'Vdist'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="s1">'1'</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'outputRatio'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="s1">'1'</span><span class="p">},</span> <span class="c1"># Fix to 1 to avoid the case where the output is not written due to outputRatio &gt; 1</span>
+                <span class="p">]</span>
+
+    <span class="c1"># Add any additional command line parameters provided by the user to the SIMsalabim arguments</span>
+    <span class="k">if</span> <span class="n">cmd_pars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">tandemArgs</span> <span class="o">=</span> <span class="n">update_cmd_pars</span><span class="p">(</span><span class="n">tandemArgs</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">)</span>
+
+    <span class="c1"># Run SIMsalabim simulation</span>
+    <span class="n">result</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">run_simulation</span><span class="p">(</span><span class="s1">'simss'</span><span class="p">,</span> <span class="n">tandemArgs</span><span class="p">,</span> <span class="n">session_path</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="n">returncode</span> <span class="o">=</span> <span class="n">result</span> <span class="c1"># If the result is an int, it is the return code</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">returncode</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">returncode</span> <span class="c1"># Get the return code from the result object</span>
+
+    <span class="k">if</span> <span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">returncode</span> <span class="o">==</span> <span class="mi">95</span> <span class="ow">or</span> <span class="n">returncode</span> <span class="o">==</span> <span class="mi">97</span><span class="p">:</span>
+        <span class="c1"># Simulation succeeded, as we don't care about convergence</span>
+        <span class="n">dataVar</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">varFile</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">dataVar</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="c1"># Check if the varFile is not empty, if it is empty, the simulation failed to produce a valid generation profile</span>
+            
+            <span class="c1"># Filter the dataframe to get x, G_ehp and lid columns</span>
+            <span class="n">data_Var_filt</span> <span class="o">=</span> <span class="n">dataVar</span><span class="p">[[</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'G_ehp'</span><span class="p">,</span> <span class="s1">'lid'</span><span class="p">]]</span>
+
+            <span class="c1"># Clean up files</span>
+            <span class="k">if</span> <span class="n">cleanupFiles</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">varFile</span><span class="p">)):</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">varFile</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">logFile</span><span class="p">)):</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">logFile</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">JVFile</span><span class="p">)):</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">JVFile</span><span class="p">))</span>
+
+            <span class="c1"># Combine successful return code into code 0</span>
+            <span class="n">returncode</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Despite the simulation returning a success code, the Var file is empty, indicating the simulation failed</span>
+            <span class="n">data_Var_filt</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span> <span class="n">data_Var_filt</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Ensure data_Var_filt is defined even if the simulation fails</span>
+
+    <span class="k">return</span> <span class="n">returncode</span><span class="p">,</span> <span class="n">data_Var_filt</span></div>
+
+
+<div class="viewcode-block" id="split_genProf_tandem">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.split_genProf_tandem">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_genProf_tandem</span><span class="p">(</span><span class="n">data_Var_filt</span><span class="p">,</span> <span class="n">lid_sub1_end</span><span class="p">,</span> <span class="n">lid_sub2_start</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Split the generation profile data into two parts for subcell 1 and subcell 2 based on the provided layer indices.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    -----------</span>
+<span class="sd">    data_Var_filt : pandas.DataFrame</span>
+<span class="sd">        A DataFrame containing the filtered generation profile data with columns 'x', 'G_ehp', and 'lid'.</span>
+<span class="sd">    lid_sub1_end : int</span>
+<span class="sd">        The layer index where the first subcell ends.</span>
+<span class="sd">    lid_sub2_start : int</span>
+<span class="sd">        The layer index where the second subcell starts.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        DataFrame containing x, G_ehp, and lid for subcell 1.</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        A DataFrame containing x, G_ehp, and lid for subcell 2.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># Split the dataframe from the first value up to data_Var_filt['lid'] == lid_sub1_end for subcell 1</span>
+    <span class="n">genProf1</span> <span class="o">=</span> <span class="n">data_Var_filt</span><span class="p">[</span><span class="n">data_Var_filt</span><span class="p">[</span><span class="s1">'lid'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">lid_sub1_end</span><span class="p">]</span>
+
+    <span class="c1"># Split the dataframe from data_Var_filt['lid'] == lid_sub2_start up to the last value for subcell 2</span>
+    <span class="n">genProf2</span> <span class="o">=</span> <span class="n">data_Var_filt</span><span class="p">[</span><span class="n">data_Var_filt</span><span class="p">[</span><span class="s1">'lid'</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">lid_sub2_start</span><span class="p">]</span>
+
+    <span class="c1"># Shift the x values of genProf2 to start at 0</span>
+    <span class="n">genProf2</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span><span class="s1">'x'</span><span class="p">]</span> <span class="o">=</span> <span class="n">genProf2</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span> <span class="o">-</span> <span class="n">genProf2</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">genProf1</span><span class="p">,</span> <span class="n">genProf2</span></div>
+
+
+<div class="viewcode-block" id="write_genProf_subcells">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.write_genProf_subcells">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_genProf_subcells</span><span class="p">(</span><span class="n">genProf1</span><span class="p">,</span> <span class="n">genProf2</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span><span class="n">filename_sub1</span><span class="o">=</span><span class="s1">'genProf_sub1.txt'</span><span class="p">,</span> <span class="n">filename_sub2</span><span class="o">=</span><span class="s1">'genProf_sub2.txt'</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Write the generation profile data for subcell 1 and subcell 2 to text files.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters</span>
+<span class="sd">    -----------</span>
+<span class="sd">    genProf1 : pandas.DataFrame</span>
+<span class="sd">        DataFrame containing x, G_ehp, and lid for subcell 1.</span>
+<span class="sd">    genProf2 : pandas.DataFrame</span>
+<span class="sd">        DataFrame containing x, G_ehp, and lid for subcell 2.</span>
+<span class="sd">    session_path : str</span>
+<span class="sd">        The path to the session directory where the generation profile files will be saved.</span>
+<span class="sd">    filename_sub1 : str, optional</span>
+<span class="sd">        The filename for the generation profile of subcell 1, by default 'genProf_sub1.txt'.</span>
+<span class="sd">    filename_sub2 : str, optional</span>
+<span class="sd">        The filename for the generation profile of subcell 2, by default 'genProf_sub2.txt'.</span>
+<span class="sd">    UUID : str, optional</span>
+<span class="sd">        A unique identifier to append to the filenames, by default None.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The filename of the generated generation profile for subcell 1.</span>
+<span class="sd">    str</span>
+<span class="sd">        The filename of the generated generation profile for subcell 2.</span>
+<span class="sd">    </span>
+<span class="sd">    """</span>
+
+    <span class="c1"># Header for the generation profile as defined by SIMsalabim</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="s2">"x G_ehp</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="n">UUID</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">sub1_file_name_base</span><span class="p">,</span> <span class="n">sub1_file_name_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">filename_sub1</span><span class="p">)</span>
+        <span class="n">filename_sub1</span> <span class="o">=</span> <span class="n">sub1_file_name_base</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="n">sub1_file_name_ext</span>
+        <span class="n">sub2_file_name_base</span><span class="p">,</span> <span class="n">sub2_file_name_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">filename_sub2</span><span class="p">)</span>
+        <span class="n">filename_sub2</span> <span class="o">=</span> <span class="n">sub2_file_name_base</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="n">sub2_file_name_ext</span>
+
+    <span class="c1"># Write x and G_ehp to a text file for the subcells</span>
+    <span class="n">genProf1</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">filename_sub1</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'G_ehp'</span><span class="p">],</span> <span class="n">sep</span><span class="o">=</span><span class="s1">' '</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">)</span>
+    <span class="n">genProf2</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">filename_sub2</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'G_ehp'</span><span class="p">],</span> <span class="n">sep</span><span class="o">=</span><span class="s1">' '</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">filename_sub1</span><span class="p">,</span> <span class="n">filename_sub2</span> </div>
+
+
+<div class="viewcode-block" id="create_simulation_setup_subcell">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.create_simulation_setup_subcell">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_simulation_setup_subcell</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">genProf_sub1</span><span class="p">,</span> <span class="n">genProf_sub2</span><span class="p">,</span> <span class="n">lid_sub1_end</span><span class="p">,</span> <span class="n">lid_sub2_start</span><span class="p">,</span> <span class="n">simulationSetupSub1</span> <span class="o">=</span> <span class="s1">'simulation_setup_sub1.txt'</span><span class="p">,</span> 
+                                    <span class="n">simulationSetupSub2</span> <span class="o">=</span> <span class="s1">'simulation_setup_sub2.txt'</span><span class="p">,</span> <span class="n">JVFile</span> <span class="o">=</span> <span class="s1">'JV.dat'</span><span class="p">,</span> <span class="n">VarFile</span> <span class="o">=</span> <span class="s1">'Var.dat'</span><span class="p">,</span> <span class="n">logFile</span> <span class="o">=</span> <span class="s1">'log.txt'</span><span class="p">,</span> <span class="n">overwrite_sim_setup_subcells</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Create the simulation setup files for subcell 1 and subcell 2 based on the main tandem simulation setup to run them independently.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters</span>
+<span class="sd">    -----------</span>
+<span class="sd">    session_path : str</span>
+<span class="sd">        The path to the session directory where the simulation setup files will be saved.</span>
+<span class="sd">    sim_setup_tandem : str</span>
+<span class="sd">        The path to the simulation setup file for the tandem.</span>
+<span class="sd">    genProf_sub1 : str</span>
+<span class="sd">        The filename of the generation profile for subcell 1.</span>
+<span class="sd">    genProf_sub2 : str</span>
+<span class="sd">        The filename of the generation profile for subcell 2.</span>
+<span class="sd">    lid_sub1_end : int</span>
+<span class="sd">        The layer index where subcell 1 ends.</span>
+<span class="sd">    lid_sub2_start : int</span>
+<span class="sd">        The layer index where subcell 2 starts.</span>
+<span class="sd">    simulationSetupSub1 : str, optional</span>
+<span class="sd">        The filename for the simulation setup of subcell 1, by default 'simulation_setup_sub1.txt'.</span>
+<span class="sd">    simulationSetupSub2 : str, optional</span>
+<span class="sd">        The filename for the simulation setup of subcell 2, by default 'simulation_setup_sub2.txt'.</span>
+<span class="sd">    JVFile : str, optional</span>
+<span class="sd">        The filename for the JV output file, by default 'JV.dat'.</span>
+<span class="sd">    VarFile : str, optional</span>
+<span class="sd">        The filename for the Var output file, by default 'Var.dat'.</span>
+<span class="sd">    logFile : str, optional</span>
+<span class="sd">        The filename for the log output file, by default 'log.txt'.</span>
+<span class="sd">    overwrite_sim_setup_subcells : bool, optional</span>
+<span class="sd">        Whether to overwrite existing simulation setup files for the subcells, by default True.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        A tuple containing the paths to the simulation setup files for subcell 1 and its respective JV, Var, and log filenames</span>
+<span class="sd">    tuple</span>
+<span class="sd">        A tuple containing the paths to the simulation setup files for subcell 2 and its respective JV, Var, and log filenames.</span>
+<span class="sd">    </span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_simulation_setup</span><span class="p">(</span><span class="n">dev_par</span><span class="p">,</span> <span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">genProf</span><span class="p">,</span> <span class="n">layer_slice</span><span class="p">,</span> <span class="n">contacts_key</span><span class="p">,</span> <span class="n">var_file</span><span class="p">,</span> <span class="n">jv_file</span><span class="p">,</span> <span class="n">log_file</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Update the simulation setup parameters for a subcell based on the provided generation profile and layer slice.</span>
+<span class="sd">        </span>
+<span class="sd">        Parameters</span>
+<span class="sd">        -----------</span>
+<span class="sd">        dev_par : dict</span>
+<span class="sd">            The device parameters dictionary loaded from the main tandem simulation setup.</span>
+<span class="sd">        sim_setup_tandem : str</span>
+<span class="sd">            The path to the simulation setup file for the tandem.</span>
+<span class="sd">        genProf : str</span>
+<span class="sd">            The filename of the generation profile for the subcell.</span>
+<span class="sd">        layer_slice : list</span>
+<span class="sd">            A list of layers to be included in the subcell simulation setup.</span>
+<span class="sd">        contacts_key : str</span>
+<span class="sd">            The key for the contact type to be used in the subcell simulation setup.</span>
+<span class="sd">        var_file : str</span>
+<span class="sd">            The filename for the Var output file for the subcell.</span>
+<span class="sd">        jv_file : str</span>
+<span class="sd">            The filename for the JV output file for the subcell.</span>
+<span class="sd">        log_file : str</span>
+<span class="sd">            The filename for the log output file for the subcell.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict</span>
+<span class="sd">            The updated device parameters dictionary for the subcell simulation setup.</span>
+<span class="sd">        """</span>
+        <span class="c1"># Set the layer slice for the subcell in the device parameters</span>
+        <span class="n">dev_par</span><span class="p">[</span><span class="n">sim_setup_tandem</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">layer_slice</span>
+
+        <span class="c1"># Update parameters in contacts, optics, and user interface</span>
+        <span class="k">for</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">dev_par</span><span class="p">[</span><span class="n">sim_setup_tandem</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">section</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Contacts'</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">subsection</span> <span class="ow">in</span> <span class="n">section</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+                    <span class="k">if</span> <span class="n">subsection</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">contacts_key</span><span class="p">:</span>
+                        <span class="n">subsection</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sfb'</span>
+            <span class="k">elif</span> <span class="n">section</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Optics'</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">subsection</span> <span class="ow">in</span> <span class="n">section</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+                    <span class="k">if</span> <span class="n">subsection</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'G_frac'</span><span class="p">:</span>
+                        <span class="n">subsection</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'1'</span>
+                    <span class="k">elif</span> <span class="n">subsection</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'genProfile'</span><span class="p">:</span>
+                        <span class="n">subsection</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">genProf</span>
+            <span class="k">elif</span> <span class="n">section</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'User interface'</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">subsection</span> <span class="ow">in</span> <span class="n">section</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+                    <span class="k">if</span> <span class="n">subsection</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'varFile'</span><span class="p">:</span>
+                        <span class="n">subsection</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">var_file</span>
+                    <span class="k">elif</span> <span class="n">subsection</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'JVFile'</span><span class="p">:</span>
+                        <span class="n">subsection</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">jv_file</span>
+                    <span class="k">elif</span> <span class="n">subsection</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'logFile'</span><span class="p">:</span>
+                        <span class="n">subsection</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">log_file</span>
+        <span class="k">return</span> <span class="n">dev_par</span>
+
+    <span class="c1"># Add _sub1, _sub2 to the filenames for the output files to distinguish between subcell 1 and subcell 2</span>
+    <span class="n">JVFile_sub1</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">_sub1</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">JVFile</span><span class="p">)</span>
+    <span class="n">VarFile_sub1</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">_sub1</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">VarFile</span><span class="p">)</span>
+    <span class="n">logFile_sub1</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">_sub1</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">logFile</span><span class="p">)</span>
+
+    <span class="c1"># Add _sub2 to the filenames for the output files to distinguish between subcell 1 and subcell 2</span>
+    <span class="n">JVFile_sub2</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">_sub2</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">JVFile</span><span class="p">)</span>
+    <span class="n">VarFile_sub2</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">_sub2</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">VarFile</span><span class="p">)</span>
+    <span class="n">logFile_sub2</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%s</span><span class="s1">_sub2</span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">logFile</span><span class="p">)</span>
+
+    <span class="c1"># Check if the simulation setup file for the subcells already exists, if so, remove it to avoid conflicts</span>
+    <span class="k">if</span> <span class="n">overwrite_sim_setup_subcells</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">simulationSetupSub1</span><span class="p">)):</span>
+        <span class="c1"># Create simulation setup for subcell 1</span>
+        <span class="n">dev_par_sub1</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">utils_devpar</span><span class="o">.</span><span class="n">load_device_parameters</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">sim_setup_tandem</span><span class="p">)</span>
+
+        <span class="c1"># Filter only the layers for subcell 1 based on lid_sub1_end</span>
+        <span class="n">layers_sub1</span> <span class="o">=</span> <span class="n">dev_par_sub1</span><span class="p">[</span><span class="n">sim_setup_tandem</span><span class="p">][</span><span class="mi">2</span><span class="p">][:</span><span class="n">lid_sub1_end</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+
+        <span class="c1"># Update the simulation setup with several fixed parameters</span>
+        <span class="n">dev_par_sub1</span> <span class="o">=</span> <span class="n">update_simulation_setup</span><span class="p">(</span><span class="n">dev_par_sub1</span><span class="p">,</span> <span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">genProf_sub1</span><span class="p">,</span> <span class="n">layers_sub1</span><span class="p">,</span> <span class="s1">'W_R'</span><span class="p">,</span> <span class="n">VarFile_sub1</span><span class="p">,</span> <span class="n">JVFile_sub1</span><span class="p">,</span> <span class="n">logFile_sub1</span><span class="p">)</span>
+
+        <span class="n">par_file</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">devpar_write_to_txt</span><span class="p">(</span><span class="n">dev_par_sub1</span><span class="p">[</span><span class="n">sim_setup_tandem</span><span class="p">])</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">simulationSetupSub1</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">par_file</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">overwrite_sim_setup_subcells</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">simulationSetupSub2</span><span class="p">)):</span>
+        <span class="c1"># Create simulation setup for subcell 2</span>
+        <span class="n">dev_par_sub2</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">utils_devpar</span><span class="o">.</span><span class="n">load_device_parameters</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">sim_setup_tandem</span><span class="p">)</span>
+
+        <span class="c1"># Filter only the layers for subcell 2 based on lid_sub2_start, we need to include the header 'Layers' seperately as required by the object structure</span>
+        <span class="n">layers_sub2</span> <span class="o">=</span> <span class="n">dev_par_sub2</span><span class="p">[</span><span class="n">sim_setup_tandem</span><span class="p">][</span><span class="mi">2</span><span class="p">][</span><span class="n">lid_sub2_start</span><span class="p">:]</span>
+        <span class="n">layers_sub2</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Layers'</span><span class="p">]</span> <span class="o">+</span> <span class="n">layers_sub2</span>
+
+        <span class="c1"># Shift layer indices for subcell 2 to start from l1 again</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">layer</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layers_sub2</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">layer</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'l</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span>
+        <span class="n">dev_par_sub2</span><span class="p">[</span><span class="n">sim_setup_tandem</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">layers_sub2</span>
+
+        <span class="c1"># Update the simulation setup with several fixed parameters</span>
+        <span class="n">dev_par_sub2</span> <span class="o">=</span> <span class="n">update_simulation_setup</span><span class="p">(</span><span class="n">dev_par_sub2</span><span class="p">,</span> <span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">genProf_sub2</span><span class="p">,</span><span class="n">layers_sub2</span><span class="p">,</span> <span class="s1">'W_L'</span><span class="p">,</span> <span class="n">VarFile_sub2</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">,</span> <span class="n">logFile_sub2</span><span class="p">)</span>
+        <span class="n">par_file_2</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">devpar_write_to_txt</span><span class="p">(</span><span class="n">dev_par_sub2</span><span class="p">[</span><span class="n">sim_setup_tandem</span><span class="p">])</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">simulationSetupSub2</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">par_file_2</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">simulationSetupSub1</span><span class="p">,</span> <span class="n">JVFile_sub1</span><span class="p">,</span> <span class="n">VarFile_sub1</span><span class="p">,</span> <span class="n">logFile_sub1</span><span class="p">),</span> <span class="p">(</span><span class="n">simulationSetupSub2</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">,</span> <span class="n">VarFile_sub2</span><span class="p">,</span> <span class="n">logFile_sub2</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="split_cmd_pars_subcells">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.split_cmd_pars_subcells">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">split_cmd_pars_subcells</span><span class="p">(</span><span class="n">cmd_pars</span><span class="p">,</span> <span class="n">lid_sub2_start</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Split the command line parameters for the tandem simulation into two separate lists for subcell 1 and subcell 2.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    cmd_pars : list of dict</span>
+<span class="sd">        The command line parameters for the tandem simulation.</span>
+<span class="sd">    lid_sub2_start : int</span>
+<span class="sd">        The layer index where subcell 2 starts.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of dict</span>
+<span class="sd">        The command line parameters for subcell 1.</span>
+<span class="sd">    list of dict</span>
+<span class="sd">        The command line parameters for subcell 2.</span>
+<span class="sd">    """</span>
+
+    <span class="n">cmd_pars_sub1</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">cmd_pars_sub2</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">cmd_par</span> <span class="ow">in</span> <span class="n">cmd_pars</span><span class="p">:</span>
+        <span class="c1"># Split the value associated with the key 'par' on the '.' and check if it starts with 'l'</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">cmd_par</span><span class="p">[</span><span class="s1">'par'</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'l'</span><span class="p">):</span>
+            <span class="n">cmd_pars_sub1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cmd_par</span><span class="p">)</span> <span class="c1"># General parameters that are not layer specific are added to both subcells</span>
+            <span class="n">cmd_pars_sub2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cmd_par</span><span class="p">)</span> <span class="c1"># General parameters that are not layer specific are added to both subcells</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lyr_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cmd_par</span><span class="p">[</span><span class="s1">'par'</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">:])</span> <span class="c1"># Get the layer index from the 'par' value</span>
+        <span class="c1"># Shift the layer index such that the first index of subcell 2 is 1</span>
+            <span class="k">if</span> <span class="n">lyr_idx</span> <span class="o">&gt;=</span> <span class="n">lid_sub2_start</span><span class="p">:</span>
+                <span class="n">new_lyr_idx</span> <span class="o">=</span> <span class="n">lyr_idx</span> <span class="o">-</span> <span class="n">lid_sub2_start</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">cmd_par</span><span class="p">[</span><span class="s1">'par'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'l</span><span class="si">{</span><span class="n">new_lyr_idx</span><span class="si">}</span><span class="s1">.'</span> <span class="o">+</span> <span class="s1">'.'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cmd_par</span><span class="p">[</span><span class="s1">'par'</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">1</span><span class="p">:])</span> <span class="c1"># Update the 'par' value with the new layer index</span>
+                <span class="n">cmd_pars_sub2</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cmd_par</span><span class="p">)</span> <span class="c1"># Add the updated parameter to the subcell 2 command line parameters</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">cmd_pars_sub1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cmd_par</span><span class="p">)</span> <span class="c1"># Add the parameter to the subcell 1 command line parameters</span>
+
+    <span class="k">return</span> <span class="n">cmd_pars_sub1</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span></div>
+
+
+<div class="viewcode-block" id="run_subcells">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.run_subcells">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_subcells</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">output_subcell1</span><span class="p">,</span> <span class="n">output_subcell2</span><span class="p">,</span> <span class="n">cmd_pars_sub1</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Run the SIMsalabim simulations for subcell 1 and subcell 2 using the provided device parameter files.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    session_path : str</span>
+<span class="sd">        The path to the session directory where the simulations will be run.</span>
+<span class="sd">    output_subcell1 : tuple</span>
+<span class="sd">        tuple with the paths to the input/output files for subcell 1 (simulation_setup, JVFile, VarFile, logFile).</span>
+<span class="sd">    output_subcell2 : tuple</span>
+<span class="sd">        tuple with the paths to the input/output files for subcell 2 (simulation_setup, JVFile, VarFile, logFile).</span>
+<span class="sd">    cmd_pars_sub1 : list of dict, optional</span>
+<span class="sd">        The command line parameters for subcell 1, by default None.</span>
+<span class="sd">    cmd_pars_sub2 : list of dict, optional</span>
+<span class="sd">        The command line parameters for subcell 2, by default None.</span>
+<span class="sd">    UUID : str, optional</span>
+<span class="sd">        A unique identifier to append to the filenames by default None.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        A tuple containing the return code, JV output file path, Var output file path, and log output file path for subcell 1.</span>
+<span class="sd">    tuple</span>
+<span class="sd">        A tuple containing the return code, JV output file path, Var output file path, and log output file path for subcell 2.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Use an absolute path, so file names that already contain session_path are not joined with it a second time</span>
+    <span class="n">session_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">session_path</span><span class="p">)</span>
+
+    <span class="c1"># Extract the output file paths for each subcell</span>
+    <span class="n">simulation_setup_sub1</span><span class="p">,</span> <span class="n">JVFile_sub1</span><span class="p">,</span> <span class="n">VarFile_sub1</span><span class="p">,</span> <span class="n">logFile_sub1</span> <span class="o">=</span> <span class="n">output_subcell1</span>
+    <span class="n">simulation_setup_sub2</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">,</span> <span class="n">VarFile_sub2</span><span class="p">,</span> <span class="n">logFile_sub2</span> <span class="o">=</span> <span class="n">output_subcell2</span>
+
+    <span class="c1"># Add the UUID to the output file names if provided, to avoid overwriting files</span>
+    <span class="k">if</span> <span class="n">UUID</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">JVFile_sub1</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">JVFile_sub1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">JVFile_sub1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">logFile_sub1</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">logFile_sub1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">logFile_sub1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">VarFile_sub1</span> <span class="o">!=</span> <span class="s1">'none'</span><span class="p">:</span>
+            <span class="n">VarFile_sub1</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">VarFile_sub1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">VarFile_sub1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+
+        <span class="n">JVFile_sub2</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">JVFile_sub2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">JVFile_sub2</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">logFile_sub2</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">logFile_sub2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">logFile_sub2</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">VarFile_sub2</span> <span class="o">!=</span> <span class="s1">'none'</span><span class="p">:</span>
+            <span class="n">VarFile_sub2</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">VarFile_sub2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">VarFile_sub2</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="c1"># Run SimSS for subcell 1</span>
+    <span class="n">cmd_pars</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'dev_par_file'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">simulation_setup_sub1</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'JVFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">JVFile_sub1</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'VarFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">VarFile_sub1</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'logFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">logFile_sub1</span><span class="p">}]</span>
+
+    <span class="c1"># Add any additional command line parameters provided by the user to the SIMsalabim arguments</span>
+    <span class="k">if</span> <span class="n">cmd_pars_sub1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">update_cmd_pars</span><span class="p">(</span><span class="n">cmd_pars</span><span class="p">,</span> <span class="n">cmd_pars_sub1</span><span class="p">)</span>
+
+    <span class="n">result_sub1</span><span class="p">,</span> <span class="n">message_sub1</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">run_simulation</span><span class="p">(</span><span class="s1">'simss'</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">session_path</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">result_sub1</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="n">returncode_sub1</span> <span class="o">=</span> <span class="n">result_sub1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">returncode_sub1</span> <span class="o">=</span> <span class="n">result_sub1</span><span class="o">.</span><span class="n">returncode</span>
+
+    <span class="c1"># Run SimSS for subcell 2</span>
+    <span class="n">cmd_pars</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'dev_par_file'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">simulation_setup_sub2</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'JVFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">JVFile_sub2</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'VarFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">VarFile_sub2</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'logFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">logFile_sub2</span><span class="p">}]</span>
+
+    <span class="c1"># Add any additional command line parameters provided by the user to the SIMsalabim arguments</span>
+    <span class="k">if</span> <span class="n">cmd_pars_sub2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">update_cmd_pars</span><span class="p">(</span><span class="n">cmd_pars</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span><span class="p">)</span>
+
+    <span class="n">result_sub2</span><span class="p">,</span> <span class="n">message_sub2</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">run_simulation</span><span class="p">(</span><span class="s1">'simss'</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">session_path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">result_sub2</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="n">returncode_sub2</span> <span class="o">=</span> <span class="n">result_sub2</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">returncode_sub2</span> <span class="o">=</span> <span class="n">result_sub2</span><span class="o">.</span><span class="n">returncode</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">returncode_sub1</span><span class="p">,</span> <span class="n">JVFile_sub1</span><span class="p">,</span> <span class="n">VarFile_sub1</span><span class="p">,</span> <span class="n">logFile_sub1</span><span class="p">),</span> <span class="p">(</span><span class="n">returncode_sub2</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">,</span> <span class="n">VarFile_sub2</span><span class="p">,</span> <span class="n">logFile_sub2</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="get_JV_subcells">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.get_JV_subcells">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_JV_subcells</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">JVFile_sub1</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Get the JV data for subcell 1 and subcell 2 from their respective output files and place into arrays.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    session_path : str</span>
+<span class="sd">        The path to the session directory where the JV output files are located.</span>
+<span class="sd">    JVFile_sub1 : str</span>
+<span class="sd">        The filename of the JV output file for subcell 1.</span>
+<span class="sd">    JVFile_sub2 : str</span>
+<span class="sd">        The filename of the JV output file for subcell 2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The Vext values for subcell 1.</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The Jext values for subcell 1.</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The Vext values for subcell 2.</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The Jext values for subcell 2.</span>
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">JVFile_sub1</span><span class="p">))</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">)):</span>
+        <span class="n">data_JV_sub1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">JVFile_sub1</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">)</span>
+        <span class="n">data_JV_sub2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Error: The JV file(s) of one or both subcells does not exist</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
+    <span class="c1"># Extract Vext and Jext values for both subcells into numpy arrays</span>
+    <span class="n">Vext_sub1</span> <span class="o">=</span> <span class="n">data_JV_sub1</span><span class="p">[</span><span class="s1">'Vext'</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">Jext_sub1</span> <span class="o">=</span> <span class="n">data_JV_sub1</span><span class="p">[</span><span class="s1">'Jext'</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">Vext_sub2</span> <span class="o">=</span> <span class="n">data_JV_sub2</span><span class="p">[</span><span class="s1">'Vext'</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">Jext_sub2</span> <span class="o">=</span> <span class="n">data_JV_sub2</span><span class="p">[</span><span class="s1">'Jext'</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub2</span></div>
+
+
+<div class="viewcode-block" id="get_range_J">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.get_range_J">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_range_J</span><span class="p">(</span><span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">):</span>
+
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the lower and upper limits of J for interpolation.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Jext_sub1 : numpy.ndarray</span>
+<span class="sd">        The Jext values for subcell 1.</span>
+<span class="sd">    Jext_sub2 : numpy.ndarray</span>
+<span class="sd">        The Jext values for subcell 2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        The lower limit of J for interpolation.</span>
+<span class="sd">    float</span>
+<span class="sd">        The upper limit of J for interpolation.</span>
+<span class="sd">    """</span>
+
+    <span class="n">Jlower</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">Jext_sub1</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">Jext_sub2</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+    <span class="n">Jupper</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">Jext_sub1</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">Jext_sub2</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="n">Jlower</span><span class="p">,</span> <span class="n">Jupper</span></div>
+
+
+<div class="viewcode-block" id="interpolate_JV">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.interpolate_JV">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">interpolate_JV</span><span class="p">(</span><span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jlower</span><span class="p">,</span> <span class="n">Jupper</span><span class="p">,</span> <span class="n">num_points</span><span class="o">=</span><span class="mi">10000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Interpolate Vext for both subcells based on a common J range.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Jext_sub1 : numpy.ndarray</span>
+<span class="sd">        The Jext values for subcell 1.</span>
+<span class="sd">    Vext_sub1 : numpy.ndarray</span>
+<span class="sd">        The Vext values for subcell 1.</span>
+<span class="sd">    Jext_sub2 : numpy.ndarray</span>
+<span class="sd">        The Jext values for subcell 2.</span>
+<span class="sd">    Vext_sub2 : numpy.ndarray</span>
+<span class="sd">        The Vext values for subcell 2.</span>
+<span class="sd">    Jlower : float</span>
+<span class="sd">        The lower limit of J for interpolation.</span>
+<span class="sd">    Jupper : float</span>
+<span class="sd">        The upper limit of J for interpolation.</span>
+<span class="sd">    num_points : int, optional</span>
+<span class="sd">        The number of points to use for interpolation, by default 10000.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The interpolated J values.</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The interpolated Vext values for subcell 1.</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The interpolated Vext values for subcell 2.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># Create a linear spaced J range for interpolation</span>
+    <span class="n">Jinterp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">Jlower</span><span class="p">,</span> <span class="n">Jupper</span><span class="p">,</span> <span class="n">num_points</span><span class="p">)</span>
+
+    <span class="c1"># Interpolate Vext for both subcells based on the common J range</span>
+    <span class="n">Vext_sub1_interp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">Jinterp</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub1</span><span class="p">)</span>
+    <span class="n">Vext_sub2_interp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">Jinterp</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="n">Vext_sub1_interp</span><span class="p">,</span> <span class="n">Vext_sub2_interp</span></div>
+
+
+<div class="viewcode-block" id="get_Vrec">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.get_Vrec">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_Vrec</span><span class="p">(</span><span class="n">Jinterp</span><span class="p">,</span> <span class="n">rec_contact_type</span><span class="p">,</span> <span class="n">Rrec</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Vp</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">Jp</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">plotDiode</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Calculate Vrec based on the specified recombination contact type. </span>
+<span class="sd">    1) Resistance, 2) Analytical model for a tunnel diode based on Eq. 8.1 in Sze, Physics of Semiconductor Devices.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Jinterp : numpy.ndarray</span>
+<span class="sd">        The interpolated J values.</span>
+<span class="sd">    rec_contact_type : int</span>
+<span class="sd">        The type of recombination contact, 1 for Resistance, 2 for Analytical.</span>
+<span class="sd">    Rrec : float, optional</span>
+<span class="sd">        The resistance value for the recombination contact, used only if rec_contact_type is 1, by default 0.</span>
+<span class="sd">    Vp : float, optional</span>
+<span class="sd">        The peak voltage for the analytical model, used only if rec_contact_type is 2, by default 0.2.</span>
+<span class="sd">    Jp : float, optional</span>
+<span class="sd">        The peak current density for the analytical model, used only if rec_contact_type is 2, by default 50.</span>
+<span class="sd">    plotDiode : bool, optional</span>
+<span class="sd">        Whether to plot the diode characteristics for the analytical model, used only if rec_contact_type is 2, by default False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray or None</span>
+<span class="sd">        The calculated Vrec values based on the specified recombination contact type, or None if an invalid type is specified.</span>
+<span class="sd">    str</span>
+<span class="sd">        An error message if an invalid recombination contact type is specified, otherwise an empty string.</span>
+<span class="sd">    """</span>
+
+    <span class="n">message</span> <span class="o">=</span> <span class="s1">''</span>
+    <span class="k">if</span> <span class="n">rec_contact_type</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="c1"># Calculate Vrec using Ohm's law: V = I * R</span>
+        <span class="n">Vrec</span> <span class="o">=</span> <span class="n">Jinterp</span> <span class="o">*</span> <span class="n">Rrec</span>
+    <span class="k">elif</span> <span class="n">rec_contact_type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="c1"># Calculate Vrec using the analytical model for a tunnel diode based on Eq. 8.1 in Sze, Physics of Semiconductor Devices, 3rd Edition, 2006</span>
+        <span class="n">Vupper</span> <span class="o">=</span> <span class="n">Vp</span>
+        <span class="n">Vlower</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">Vp</span>        
+        <span class="c1"># Vlower = -Vp * np.log(min(Jinterp)*Vp) # Solve for V where J_min = 1/Vp*exp(-V/Vp)</span>
+
+        <span class="n">Vval</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">Vlower</span><span class="p">,</span> <span class="n">Vupper</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)</span> <span class="c1"># Generate 100 points between Vlower and Vupper</span>
+        <span class="n">Jval</span> <span class="o">=</span> <span class="n">Jp</span><span class="o">*</span><span class="p">(</span><span class="n">Vval</span><span class="o">/</span><span class="n">Vp</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">Vval</span><span class="o">/</span><span class="n">Vp</span><span class="p">)</span> <span class="c1"># Calculate J using the reduced formula</span>
+
+        <span class="c1"># Plot the diode model JV characteristics</span>
+        <span class="k">if</span> <span class="n">plotDiode</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Vval</span><span class="p">,</span> <span class="n">Jval</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'V'</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'J'</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">Jinterp</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">Jinterp</span><span class="p">))</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Recombination Contact'</span><span class="p">)</span>
+
+        <span class="n">Vrec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">Jinterp</span><span class="p">,</span> <span class="n">Jval</span><span class="p">,</span> <span class="n">Vval</span><span class="p">)</span> <span class="c1"># Interpolate the calculated J values to the Jinterp and get the corresponding Vrec</span>
+        
+        <span class="c1"># Force the non-relevant J values beyond Jp to have Vrec = max(Vval), as these will not be used anyway</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Jinterp</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">Jinterp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">Jval</span><span class="p">):</span>
+                <span class="n">Vrec</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">Vval</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Invalid recombination contact type specified, return None and an error message</span>
+        <span class="n">Vrec</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="s2">"Error: Invalid recombination contact type. Must be 1 (Resistance) or 2 (Analytical)."</span>
+
+    <span class="k">return</span> <span class="n">Vrec</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">Jp</span></div>
+
+
+<div class="viewcode-block" id="maskJV">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.maskJV">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">maskJV</span><span class="p">(</span><span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Mask the JV data for subcell 1 and subcell 2 where Jext is greater than the specified threshold.</span>
+<span class="sd">    This prevents later issues with interpolation issues as simulated current range can be up to 1E8 Am^-2, which skews the interpolation and tandem curve.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Vext_sub1 : numpy.ndarray</span>
+<span class="sd">        The Vext values for subcell 1.</span>
+<span class="sd">    Vext_sub2 : numpy.ndarray</span>
+<span class="sd">        The Vext values for subcell 2.</span>
+<span class="sd">    Jext_sub1 : numpy.ndarray</span>
+<span class="sd">        The J values for subcell 1.</span>
+<span class="sd">    Jext_sub2 : numpy.ndarray</span>
+<span class="sd">        The J values for subcell 2.</span>
+<span class="sd">    threshold : int, optional</span>
+<span class="sd">        The threshold value for masking the JV data, by default 1000.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Vext_sub1 : numpy.ndarray</span>
+<span class="sd">        The masked Vext values for subcell 1.</span>
+<span class="sd">    Vext_sub2 : numpy.ndarray</span>
+<span class="sd">        The masked Vext values for subcell 2.</span>
+<span class="sd">    Jext_sub1 : numpy.ndarray</span>
+<span class="sd">        The masked J values for subcell 1.</span>
+<span class="sd">    Jext_sub2 : numpy.ndarray</span>
+<span class="sd">        The masked J values for subcell 2.</span>
+<span class="sd">    """</span>
+    
+
+    <span class="c1"># Limit the values of sub1 where Jext_sub1 is &lt; threshold</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">Jext_sub1</span> <span class="o">&lt;=</span> <span class="n">threshold</span>
+    <span class="n">Vext_sub1</span> <span class="o">=</span> <span class="n">Vext_sub1</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+    <span class="n">Jext_sub1</span> <span class="o">=</span> <span class="n">Jext_sub1</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+
+    <span class="c1"># limit the values of sub2 where Jext_sub2 is &lt; threshold</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="n">Jext_sub2</span> <span class="o">&lt;=</span> <span class="n">threshold</span>
+    <span class="n">Vext_sub2</span> <span class="o">=</span> <span class="n">Vext_sub2</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+    <span class="n">Jext_sub2</span> <span class="o">=</span> <span class="n">Jext_sub2</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span></div>
+
+
+<div class="viewcode-block" id="get_JV_subcell_ideal">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.get_JV_subcell_ideal">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_JV_subcell_ideal</span><span class="p">(</span><span class="n">simulationSetupSubcell1</span><span class="p">,</span> <span class="n">simulationSetupSubcell2</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">cmd_pars_sub1</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cleanupFiles</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Get the JV data for the ideal tandem device by running SIMsalabim simulations for subcell 1 and subcell 2 </span>
+<span class="sd">    with ohmic contacts/work functions where the recombination contact would be. </span>
+<span class="sd">    This represents an ideal device without voltage losses due to the contact or doping of the recombination layer.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    simulationSetupSubcell1 : str</span>
+<span class="sd">        The path to the simulation setup file for subcell 1.</span>
+<span class="sd">    simulationSetupSubcell2 : str</span>
+<span class="sd">        The path to the simulation setup file for subcell 2.</span>
+<span class="sd">    session_path : str</span>
+<span class="sd">        The path to the session directory where the simulations will be run.</span>
+<span class="sd">    cmd_pars_sub1 : list, optional</span>
+<span class="sd">        A list of command line parameters to be passed to the SIMsalabim simulation for subcell 1, by default None.</span>
+<span class="sd">    cmd_pars_sub2 : list, optional</span>
+<span class="sd">        A list of command line parameters to be passed to the SIMsalabim simulation for subcell 2, by default None.</span>
+<span class="sd">    UUID : str, optional</span>
+<span class="sd">        A unique identifier to append to the filenames, by default None.</span>
+<span class="sd">    cleanupFiles : bool, optional</span>
+<span class="sd">        Whether to clean up the generated files after the simulation, by default True.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The calculated Vtandem values for the ideal tandem device.</span>
+<span class="sd">    numpy.ndarray</span>
+<span class="sd">        The interpolated J values for the ideal tandem device.</span>
+<span class="sd">    </span>
+<span class="sd">    """</span>
+
+    <span class="c1"># Load device parameters and layers for subcell 1 and subcell 2 and get the work functions at the inner contacts.</span>
+    <span class="n">dev_par_sub1</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">utils_devpar</span><span class="o">.</span><span class="n">load_device_parameters</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">simulationSetupSubcell1</span><span class="p">)</span>
+    <span class="n">W_R_sub1</span> <span class="o">=</span> <span class="n">get_W_F</span><span class="p">(</span><span class="n">dev_par_sub1</span><span class="p">,</span> <span class="n">layers</span><span class="p">,</span> <span class="n">simulationSetupSubcell1</span><span class="p">,</span> <span class="n">subcellIdx</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">dev_par_sub2</span><span class="p">,</span> <span class="n">layers</span> <span class="o">=</span> <span class="n">utils_devpar</span><span class="o">.</span><span class="n">load_device_parameters</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">simulationSetupSubcell2</span><span class="p">)</span>
+    <span class="n">W_L_sub2</span> <span class="o">=</span> <span class="n">get_W_F</span><span class="p">(</span><span class="n">dev_par_sub2</span><span class="p">,</span><span class="n">layers</span><span class="p">,</span> <span class="n">simulationSetupSubcell2</span><span class="p">,</span> <span class="n">subcellIdx</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="c1"># Define the JV output filenames for subcell 1 and subcell 2, appending the UUID if provided</span>
+    <span class="k">if</span> <span class="n">UUID</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">dum_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'_</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">UUID</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">dum_str</span> <span class="o">=</span> <span class="s1">''</span>
+
+    <span class="n">JVFile_sub1</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'JV_sub1_ideal</span><span class="si">{</span><span class="n">dum_str</span><span class="si">}</span><span class="s1">.dat'</span>
+    <span class="n">JVFile_sub2</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'JV_sub2_ideal</span><span class="si">{</span><span class="n">dum_str</span><span class="si">}</span><span class="s1">.dat'</span>
+    <span class="n">logFile</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'log</span><span class="si">{</span><span class="n">dum_str</span><span class="si">}</span><span class="s1">.txt'</span>
+    <span class="n">VarFile</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'Var</span><span class="si">{</span><span class="n">dum_str</span><span class="si">}</span><span class="s1">.dat'</span>
+
+    <span class="c1"># Run SimSS for subcell 1</span>
+    <span class="n">cmd_pars</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'dev_par_file'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">simulationSetupSubcell1</span><span class="p">},</span>
+                     <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'W_R'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="nb">str</span><span class="p">(</span><span class="n">W_R_sub1</span><span class="p">)},</span>
+                     <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'JVFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">JVFile_sub1</span><span class="p">},</span>
+                     <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'logFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">logFile</span><span class="p">},</span>
+                     <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'VarFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">VarFile</span><span class="p">}]</span>
+
+    <span class="c1"># Add any additional command line parameters provided by the user to the SIMsalabim arguments</span>
+    <span class="k">if</span> <span class="n">cmd_pars_sub1</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">update_cmd_pars</span><span class="p">(</span><span class="n">cmd_pars</span><span class="p">,</span> <span class="n">cmd_pars_sub1</span><span class="p">)</span>
+
+    <span class="n">result_sub1</span><span class="p">,</span> <span class="n">message_sub1</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">run_simulation</span><span class="p">(</span><span class="s1">'simss'</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">session_path</span><span class="p">)</span>
+    <span class="n">returncode_sub1</span> <span class="o">=</span> <span class="n">result_sub1</span><span class="o">.</span><span class="n">returncode</span>
+
+    <span class="c1"># Run SimSS for subcell 2</span>
+    <span class="n">cmd_pars</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'dev_par_file'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">simulationSetupSubcell2</span><span class="p">},</span>
+                     <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'W_L'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="nb">str</span><span class="p">(</span><span class="n">W_L_sub2</span><span class="p">)},</span>
+                     <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'JVFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">JVFile_sub2</span><span class="p">},</span>
+                     <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'logFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">logFile</span><span class="p">},</span>
+                     <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'VarFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">VarFile</span><span class="p">}</span>
+                     <span class="p">]</span>
+
+    <span class="c1"># Add any additional command line parameters provided by the user to the SIMsalabim arguments</span>
+    <span class="k">if</span> <span class="n">cmd_pars_sub2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">update_cmd_pars</span><span class="p">(</span><span class="n">cmd_pars</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span><span class="p">)</span>
+    
+    <span class="n">result_sub2</span><span class="p">,</span> <span class="n">message_sub2</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">run_simulation</span><span class="p">(</span><span class="s1">'simss'</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">session_path</span><span class="p">)</span>
+    <span class="n">returncode_sub2</span> <span class="o">=</span> <span class="n">result_sub2</span><span class="o">.</span><span class="n">returncode</span>
+
+    <span class="k">if</span> <span class="n">returncode_sub1</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">95</span><span class="p">]</span> <span class="ow">or</span> <span class="n">returncode_sub2</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">95</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: One of the subcell simulations for the ideal tandem case failed with return codes: </span><span class="si">{</span><span class="n">returncode_sub1</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">returncode_sub2</span><span class="si">}</span><span class="s2">. Skipping ideal tandem calculation."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
+    <span class="c1"># Get the JV data for subcell 1 and subcell 2</span>
+    <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub2</span> <span class="o">=</span> <span class="n">get_JV_subcells</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">JVFile_sub1</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">)</span>
+
+    <span class="c1"># Mask the JV data for subcell 1 and subcell 2 where Jext is greater than the specified threshold to prevent interpolation issues</span>
+    <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span> <span class="o">=</span> <span class="n">maskJV</span><span class="p">(</span><span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">)</span>
+
+    <span class="c1"># Get the lower and upper limits of J for interpolation</span>
+    <span class="n">Jlower</span><span class="p">,</span> <span class="n">Jupper</span> <span class="o">=</span> <span class="n">get_range_J</span><span class="p">(</span><span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">)</span>
+
+    <span class="c1"># Interpolate Vext for both subcells based on a common J range</span>
+    <span class="n">Jinterp</span><span class="p">,</span> <span class="n">Vext_sub1_interp</span><span class="p">,</span> <span class="n">Vext_sub2_interp</span> <span class="o">=</span> <span class="n">interpolate_JV</span><span class="p">(</span><span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jlower</span><span class="p">,</span> <span class="n">Jupper</span><span class="p">)</span>
+
+    <span class="c1"># Calculate Vtandem for the ideal tandem device by summing the interpolated Vext values for subcell 1 and subcell 2</span>
+    <span class="n">Vtandem</span> <span class="o">=</span> <span class="n">Vext_sub1_interp</span> <span class="o">+</span> <span class="n">Vext_sub2_interp</span>
+
+    <span class="c1"># Write the JV data for the ideal tandem device to a text file</span>
+    <span class="n">write_JV</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="n">Vtandem</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="sa">f</span><span class="s1">'JV_tandem_ideal</span><span class="si">{</span><span class="n">dum_str</span><span class="si">}</span><span class="s1">.dat'</span><span class="p">)</span>
+
+    <span class="c1"># Cleanup files</span>
+    <span class="k">if</span> <span class="n">cleanupFiles</span><span class="p">:</span>
+        <span class="n">files_to_remove</span> <span class="o">=</span> <span class="p">[</span><span class="n">JVFile_sub1</span><span class="p">,</span> <span class="n">JVFile_sub2</span><span class="p">,</span> <span class="n">logFile</span><span class="p">,</span> <span class="n">VarFile</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">files_to_remove</span><span class="p">:</span>
+            <span class="n">file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">file_path</span><span class="p">):</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span> 
+
+    <span class="k">return</span> <span class="n">Vtandem</span><span class="p">,</span> <span class="n">Jinterp</span></div>
+
+
+<div class="viewcode-block" id="write_JV">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.write_JV">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_JV</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="n">Vtandem</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s1">'JV_tandem.dat'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Write the JV data for the tandem device to a text file.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    session_path : str</span>
+<span class="sd">        The path to the session directory where the JV output file will be saved.</span>
+<span class="sd">    Jinterp : numpy.ndarray</span>
+<span class="sd">        The interpolated J values.</span>
+<span class="sd">    Vtandem : numpy.ndarray</span>
+<span class="sd">        The calculated Vtandem values.</span>
+<span class="sd">    filename : str, optional</span>
+<span class="sd">        The filename for the JV output file, by default 'JV_tandem.dat'.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># Create a DataFrame with J and Vtandem values</span>
+    <span class="n">df_JV</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'J'</span><span class="p">:</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="s1">'Vtandem'</span><span class="p">:</span> <span class="n">Vtandem</span><span class="p">})</span>
+
+    <span class="c1"># Write the DataFrame to a text file with space as separator and no index</span>
+    <span class="n">df_JV</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">filename</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s1">' '</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="s1">'</span><span class="si">%.6e</span><span class="s1">'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="plot_JV_tandem">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.plot_JV_tandem">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_JV_tandem</span><span class="p">(</span><span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">,</span> <span class="n">Vtandem</span><span class="p">,</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">plotPerfectContact</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">Vtandem_perfcontact</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Plot the JV curves for subcell 1, subcell 2, and the tandem device.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Vext_sub1 : numpy.ndarray</span>
+<span class="sd">        The Vext values for subcell 1.</span>
+<span class="sd">    Jext_sub1 : numpy.ndarray</span>
+<span class="sd">        The J values for subcell 1.</span>
+<span class="sd">    Vext_sub2 : numpy.ndarray</span>
+<span class="sd">        The Vext values for subcell 2.</span>
+<span class="sd">    Jext_sub2 : numpy.ndarray</span>
+<span class="sd">        The J values for subcell 2.</span>
+<span class="sd">    Vtandem : numpy.ndarray</span>
+<span class="sd">        The calculated Vtandem values.</span>
+<span class="sd">    Jinterp : numpy.ndarray</span>
+<span class="sd">        The interpolated J values.</span>
+<span class="sd">    xlim : tuple, optional</span>
+<span class="sd">        The x-axis limits for the plot, by default None.</span>
+<span class="sd">    ylim : tuple, optional</span>
+<span class="sd">        The y-axis limits for the plot, by default None.</span>
+<span class="sd">    plotPerfectContact : bool, optional</span>
+<span class="sd">        Whether to plot the tandem device with perfect contact (R=0), by default False.</span>
+<span class="sd">    Vtandem_perfcontact : numpy.ndarray, optional</span>
+<span class="sd">        The calculated Vtandem values for the ideal tandem device with perfect contact (R=0), by default None.</span>
+<span class="sd">    """</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Subcell 1'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'blue'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Subcell 2'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Vtandem</span><span class="p">,</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Tandem'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'green'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">plotPerfectContact</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Vtandem_perfcontact</span><span class="p">,</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Tandem (Perfect Contact)'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'orange'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Voltage [V]'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'Current Density [A/m$^2$]'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">xlim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="n">xlim</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ylim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="n">ylim</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="plot_JV_single">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.plot_JV_single">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_JV_single</span><span class="p">(</span><span class="n">Vext</span><span class="p">,</span> <span class="n">Jext</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Single Subcell'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Plot the JV curve for a single subcell.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Vext : numpy.ndarray</span>
+<span class="sd">        The Vext values.</span>
+<span class="sd">    Jext : numpy.ndarray</span>
+<span class="sd">        The J values.</span>
+<span class="sd">    xlim : tuple, optional</span>
+<span class="sd">        The x-axis limits for the plot, by default None.</span>
+<span class="sd">    ylim : tuple, optional</span>
+<span class="sd">        The y-axis limits for the plot, by default None.</span>
+<span class="sd">    label : str, optional</span>
+<span class="sd">        The label for the plot, by default 'Single Subcell'.</span>
+<span class="sd">    """</span>
+    <span class="c1"># plt.figure(figsize=(10, 6))</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Vext</span><span class="p">,</span> <span class="n">Jext</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Voltage [V]'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'Current Density [A/m$^2$]'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">xlim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="n">xlim</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ylim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="n">ylim</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="run_tandem_simu">
+<a class="viewcode-back" href="../../../pySIMsalabim.experiments.html#pySIMsalabim.experiments.tandem.run_tandem_simu">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_tandem_simu</span><span class="p">(</span> <span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">lid_sub1_end</span><span class="p">,</span> <span class="n">lid_sub2_start</span><span class="p">,</span> <span class="n">rec_contact_type</span><span class="p">,</span> <span class="n">Rrec</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Vp</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">Jp</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">plot_JV</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> 
+                    <span class="n">calc_ideal_tandem</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">JV_name</span> <span class="o">=</span> <span class="s1">'JV.dat'</span><span class="p">,</span> <span class="n">varFile</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">log_name</span><span class="o">=</span><span class="s1">'log.txt'</span><span class="p">,</span> <span class="n">cleanup_files</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Run a steady state JV simulation for a tandem solar cell. The simulation setup of the full tandem must be provided, </span>
+<span class="sd">    along with the layer indices where subcell 1 ends and subcell 2 starts. The function will split the tandem device into two subcells, </span>
+<span class="sd">    run the simulations for each subcell, and then combine the results to obtain the JV curve for the tandem device.</span>
+<span class="sd">    The recombination contact can be modeled either as a resistance, ideal (R=0),</span>
+<span class="sd">    or using an analytical model for a tunnel diode based on Eq. 8.1 in Sze, Physics of Semiconductor Devices, 3rd Edition, 2006.</span>
+<span class="sd">    Optionally, it can also calculate the ideal tandem device with perfect ohmic contacts at the recombination layer as a reference.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sim_setup_tandem : dict</span>
+<span class="sd">        The simulation setup for the tandem device.</span>
+<span class="sd">    session_path : str</span>
+<span class="sd">        The path to the session directory.</span>
+<span class="sd">    lid_sub1_end : int</span>
+<span class="sd">        The layer index where subcell 1 ends.</span>
+<span class="sd">    lid_sub2_start : int</span>
+<span class="sd">        The layer index where subcell 2 starts.</span>
+<span class="sd">    rec_contact_type : int</span>
+<span class="sd">        The type of recombination contact (1 for resistance, 2 for analytical).</span>
+<span class="sd">    Rrec : float, optional</span>
+<span class="sd">        The recombination resistance, by default 0.</span>
+<span class="sd">    Vp : float, optional</span>
+<span class="sd">        The photovoltaic voltage, by default 0.2.</span>
+<span class="sd">    Jp : float, optional</span>
+<span class="sd">        The photovoltaic current density, by default 50.</span>
+<span class="sd">    plot_JV : bool, optional</span>
+<span class="sd">        Whether to plot the JV curves, by default True.</span>
+<span class="sd">    calc_ideal_tandem : bool, optional</span>
+<span class="sd">        Whether to calculate the ideal tandem device, by default False.</span>
+<span class="sd">    JV_name : str, optional</span>
+<span class="sd">        The filename for the JV output file, by default 'JV.dat'.</span>
+<span class="sd">    varFile : str, optional</span>
+<span class="sd">        The filename for the Var output file, by default 'none'.</span>
+<span class="sd">    log_name : str, optional</span>
+<span class="sd">        The filename for the log output file, by default 'log.txt'.</span>
+<span class="sd">    cleanup_files : bool, optional</span>
+<span class="sd">        Whether to clean up the generated files after the simulation, by default False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        The return code of the simulation.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Use an absolute path, so file names that already contain session_path are not joined with it a second time</span>
+    <span class="n">session_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">session_path</span><span class="p">)</span>
+
+    <span class="n">UUID</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'UUID'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span> <span class="c1"># Check if the user wants to add a UUID to the tj file name</span>
+    <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'cmd_pars'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="c1"># Check if the user wants to add additional command line parameters</span>
+
+    <span class="c1"># Prepare the string for the UUID</span>
+    <span class="k">if</span> <span class="n">UUID</span> <span class="o">!=</span> <span class="s1">''</span><span class="p">:</span>
+        <span class="n">dum_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}</span><span class="s1">'</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">dum_str</span> <span class="o">=</span> <span class="s1">''</span>
+
+    <span class="c1"># Update the filenames with the UUID</span>
+    <span class="k">if</span> <span class="n">UUID</span> <span class="o">!=</span> <span class="s1">''</span><span class="p">:</span>
+        <span class="n">JV_file_name_base</span><span class="p">,</span> <span class="n">JV_file_name_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">JV_name</span><span class="p">)</span>
+        <span class="n">JV_name</span> <span class="o">=</span> <span class="n">JV_file_name_base</span> <span class="o">+</span> <span class="n">dum_str</span> <span class="o">+</span> <span class="n">JV_file_name_ext</span> 
+        <span class="n">log_file_base</span><span class="p">,</span> <span class="n">log_file_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">log_name</span><span class="p">)</span>
+        <span class="n">log_name</span> <span class="o">=</span> <span class="n">log_file_base</span> <span class="o">+</span> <span class="n">dum_str</span> <span class="o">+</span> <span class="n">log_file_ext</span>
+        <span class="k">if</span> <span class="n">varFile</span> <span class="o">!=</span> <span class="s1">'none'</span><span class="p">:</span>
+            <span class="n">var_file_base</span><span class="p">,</span> <span class="n">var_file_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">varFile</span><span class="p">)</span>
+            <span class="n">varFile</span> <span class="o">=</span> <span class="n">var_file_base</span> <span class="o">+</span> <span class="n">dum_str</span> <span class="o">+</span> <span class="n">var_file_ext</span>
+
+    <span class="c1"># Check the validity of the layer indices, as subcell 1 end index must be less than subcell 2 start index</span>
+    <span class="k">if</span> <span class="n">lid_sub1_end</span> <span class="o">&gt;=</span> <span class="n">lid_sub2_start</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Error: Invalid layer indices. Subcell 1 end index must be less than subcell 2 start index."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+
+    <span class="c1"># Get the generation profile for the complete tandem device</span>
+    <span class="n">returncode</span><span class="p">,</span> <span class="n">data_Var_filt</span> <span class="o">=</span> <span class="n">get_genProf_tandem</span><span class="p">(</span><span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">genProf</span> <span class="o">=</span> <span class="s1">'none'</span><span class="p">,</span> <span class="n">JVFile</span><span class="o">=</span><span class="n">JV_name</span><span class="p">,</span> <span class="n">varFile</span><span class="o">=</span><span class="n">varFile</span><span class="p">,</span> <span class="n">logFile</span><span class="o">=</span><span class="n">log_name</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="n">UUID</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="o">=</span><span class="n">cmd_pars</span><span class="p">)</span>
+
+    <span class="c1"># If calculation of generation profile failed, return error code and exit</span>
+    <span class="k">if</span> <span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Error: Failed to get generation profile. Return code:"</span><span class="p">,</span> <span class="n">returncode</span><span class="p">)</span> <span class="c1"># Set error message</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Validate that lid_sub1_end and lid_sub2_start are actually present in the 'lid' column of the generation profile data</span>
+    <span class="k">if</span> <span class="n">data_Var_filt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">lid_sub1_end</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data_Var_filt</span><span class="p">[</span><span class="s1">'lid'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: lid_sub1_end (</span><span class="si">{</span><span class="n">lid_sub1_end</span><span class="si">}</span><span class="s2">) is not a valid value for the defined tandem."</span><span class="p">)</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lid_sub2_start</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data_Var_filt</span><span class="p">[</span><span class="s1">'lid'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: lid_sub2_start (</span><span class="si">{</span><span class="n">lid_sub2_start</span><span class="si">}</span><span class="s2">) is not a valid value for the defined tandem."</span><span class="p">)</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    
+    <span class="c1"># Split the generation profile into two parts for subcell 1 and subcell 2</span>
+    <span class="n">genProf1</span><span class="p">,</span> <span class="n">genProf2</span> <span class="o">=</span> <span class="n">split_genProf_tandem</span><span class="p">(</span><span class="n">data_Var_filt</span><span class="p">,</span> <span class="n">lid_sub1_end</span><span class="p">,</span> <span class="n">lid_sub2_start</span><span class="p">)</span>
+
+    <span class="c1"># Save the individual generation profiles for subcell 1 and subcell 2 to text files</span>
+    <span class="n">genProf_sub1_filename</span><span class="p">,</span> <span class="n">genProf_sub2_filename</span> <span class="o">=</span> <span class="n">write_genProf_subcells</span><span class="p">(</span><span class="n">genProf1</span><span class="p">,</span> <span class="n">genProf2</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="n">UUID</span><span class="p">)</span>
+
+    <span class="c1"># Create the simulation setup files for subcell 1 and subcell 2 based on the main tandem simulation setup to run them independently</span>
+    <span class="n">output_subcell1</span><span class="p">,</span> <span class="n">output_subcell2</span> <span class="o">=</span> <span class="n">create_simulation_setup_subcell</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">genProf_sub1_filename</span><span class="p">,</span> <span class="n">genProf_sub2_filename</span><span class="p">,</span> <span class="n">lid_sub1_end</span><span class="p">,</span> <span class="n">lid_sub2_start</span><span class="p">)</span>
+
+    <span class="c1"># If cmd_pars are provided, split them into two separate lists for subcell 1 and subcell 2 based on the layer indices.</span>
+    <span class="c1"># As cmd_pars are provided for the entire tandem, to run the two subcells, the layer indices need to be adjusted for subcell 2 to start from l1 again.</span>
+    <span class="k">if</span> <span class="n">cmd_pars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">cmd_pars_sub1</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span> <span class="o">=</span> <span class="n">split_cmd_pars_subcells</span><span class="p">(</span><span class="n">cmd_pars</span><span class="p">,</span> <span class="n">lid_sub2_start</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">cmd_pars_sub1</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
+    <span class="c1"># Simulate both subcells individually with perfect ohmic contact to get the maximum possible tandem voltage</span>
+    <span class="k">if</span> <span class="n">calc_ideal_tandem</span><span class="p">:</span>
+        <span class="n">Vtandem_ideal</span><span class="p">,</span> <span class="n">Jinterp_ideal</span> <span class="o">=</span> <span class="n">get_JV_subcell_ideal</span><span class="p">(</span><span class="n">output_subcell1</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">output_subcell2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">cmd_pars_sub1</span><span class="o">=</span><span class="n">cmd_pars_sub1</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span><span class="o">=</span><span class="n">cmd_pars_sub2</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="n">UUID</span><span class="p">)</span>
+    
+    <span class="c1"># Run subcell 1 and subcell 2 simulations using the generated simulation setup files</span>
+    <span class="n">result_sub1</span><span class="p">,</span> <span class="n">result_sub2</span> <span class="o">=</span> <span class="n">run_subcells</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">output_subcell1</span> <span class="o">=</span> <span class="n">output_subcell1</span><span class="p">,</span> <span class="n">output_subcell2</span> <span class="o">=</span> <span class="n">output_subcell2</span><span class="p">,</span> <span class="n">cmd_pars_sub1</span><span class="o">=</span><span class="n">cmd_pars_sub1</span><span class="p">,</span> <span class="n">cmd_pars_sub2</span><span class="o">=</span><span class="n">cmd_pars_sub2</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="n">UUID</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">result_sub1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">95</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: Subcell 1 simulation failed with return code: </span><span class="si">{</span><span class="n">result_sub1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">result_sub2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">95</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: Subcell 2 simulation failed with return code: </span><span class="si">{</span><span class="n">result_sub2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Get the JV data for subcell 1 and subcell 2 from their respective output files and palce into array</span>
+    <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub2</span> <span class="o">=</span> <span class="n">get_JV_subcells</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">result_sub1</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">result_sub2</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+    <span class="k">if</span> <span class="n">Vext_sub1</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">Jext_sub1</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">Vext_sub2</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">Jext_sub2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Error: The JV file(s) of one or both subcells does not exist"</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Mask the JV data for subcell 1 and subcell 2 where Jext is greater than the specified threshold to prevent interpolation issues</span>
+    <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span> <span class="o">=</span> <span class="n">maskJV</span><span class="p">(</span><span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">)</span>
+
+    <span class="c1"># Get the lower and upper limits of J for interpolation</span>
+    <span class="n">Jlower</span><span class="p">,</span> <span class="n">Jupper</span> <span class="o">=</span> <span class="n">get_range_J</span><span class="p">(</span><span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">)</span>
+
+    <span class="c1"># Interpolate Vext for both subcells based on a common J range</span>
+    <span class="n">Jinterp</span><span class="p">,</span> <span class="n">Vext_sub1_interp</span><span class="p">,</span> <span class="n">Vext_sub2_interp</span> <span class="o">=</span> <span class="n">interpolate_JV</span><span class="p">(</span><span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jlower</span><span class="p">,</span> <span class="n">Jupper</span><span class="p">)</span>
+
+    <span class="c1"># Calculate Vrec based on the specified recombination contact type</span>
+    <span class="n">Vrec</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">Jp</span> <span class="o">=</span> <span class="n">get_Vrec</span><span class="p">(</span><span class="n">Jinterp</span><span class="p">,</span> <span class="n">rec_contact_type</span><span class="p">,</span> <span class="n">Rrec</span><span class="p">,</span> <span class="n">Vp</span><span class="p">,</span> <span class="n">Jp</span><span class="p">)</span> <span class="c1"># 1) V=IR 2) Analytisch</span>
+
+    <span class="c1"># Invalid recombination contact type specified</span>
+    <span class="k">if</span> <span class="n">Vrec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Calculate the total voltage for the tandem device by summing the voltages of subcell 1, subcell 2, and the recombination contact</span>
+    <span class="n">Vtandem</span> <span class="o">=</span> <span class="n">Vext_sub1_interp</span> <span class="o">+</span> <span class="n">Vext_sub2_interp</span> <span class="o">+</span> <span class="n">Vrec</span>
+    <span class="n">Vtandem_perfcontact</span> <span class="o">=</span> <span class="n">Vext_sub1_interp</span> <span class="o">+</span> <span class="n">Vext_sub2_interp</span> <span class="c1"># Tandem with perfect contact (Vrec = 0)</span>
+
+    <span class="k">if</span> <span class="n">rec_contact_type</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="c1"># Find the index where Jinterp is smaller or equal to Jp, and limit the Vtandem and Jinterp arrays to this index, as this is the relevant range</span>
+        <span class="n">idx_limit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Jinterp</span> <span class="o">&lt;=</span> <span class="n">Jp</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># Get the last index where Jinterp is smaller or equal to Jp</span>
+        <span class="n">Vtandem</span> <span class="o">=</span> <span class="n">Vtandem</span><span class="p">[:</span><span class="n">idx_limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">Vtandem_perfcontact</span> <span class="o">=</span> <span class="n">Vtandem_perfcontact</span><span class="p">[:</span><span class="n">idx_limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">Jinterp</span> <span class="o">=</span> <span class="n">Jinterp</span><span class="p">[:</span><span class="n">idx_limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+
+    <span class="c1"># Write JV to file</span>
+    <span class="n">write_JV</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="n">Vtandem</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">plot_JV</span><span class="p">:</span>
+        <span class="c1"># Plot the JV curves for subcell 1, subcell 2, and the tandem device</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+        <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">Vtandem</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.1</span><span class="p">]</span>
+        <span class="n">xlim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">2.75</span><span class="p">]</span>
+
+        <span class="n">ylim</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">300</span><span class="p">,</span> <span class="n">Jp</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">calc_ideal_tandem</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">Vtandem_ideal</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">Jinterp_ideal</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">plot_JV_single</span><span class="p">(</span><span class="n">Vtandem_ideal</span><span class="p">,</span> <span class="n">Jinterp_ideal</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="n">xlim</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="n">ylim</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Tandem (Ideal)'</span><span class="p">)</span>
+        <span class="n">plot_JV_tandem</span><span class="p">(</span><span class="n">Vext_sub1</span><span class="p">,</span> <span class="n">Jext_sub1</span><span class="p">,</span> <span class="n">Vext_sub2</span><span class="p">,</span> <span class="n">Jext_sub2</span><span class="p">,</span> <span class="n">Vtandem</span><span class="p">,</span> <span class="n">Jinterp</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="n">xlim</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="n">ylim</span><span class="p">,</span> <span class="n">plotPerfectContact</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">Vtandem_perfcontact</span><span class="o">=</span><span class="n">Vtandem_perfcontact</span><span class="p">)</span>
+
+        <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="s1">'JV_tandem.png'</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">cleanup_files</span><span class="p">:</span>
+        <span class="c1"># Cleanup files</span>
+        <span class="n">files_to_remove</span> <span class="o">=</span> <span class="p">[</span><span class="n">genProf_sub1_filename</span><span class="p">,</span> <span class="n">result_sub1</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">result_sub1</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">genProf_sub2_filename</span><span class="p">,</span> <span class="n">result_sub2</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">result_sub2</span><span class="p">[</span><span class="mi">3</span><span class="p">]]</span> <span class="c1"># Do not remove the JV files of the subcells</span>
+        <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">files_to_remove</span><span class="p">:</span>
+            <span class="n">file_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">file_path</span><span class="p">):</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">''</span></div>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    
+    <span class="n">lid_sub1_end</span> <span class="o">=</span> <span class="mi">3</span> <span class="c1"># Index of last layer of subcell 1</span>
+    <span class="n">lid_sub2_start</span> <span class="o">=</span> <span class="mi">5</span> <span class="c1"># Index of first layer of subcell 2</span>
+    <span class="n">rec_contact_type</span> <span class="o">=</span> <span class="mi">1</span><span class="c1">#2 # 1) Resistance 2) Anlytisch</span>
+
+    <span class="c1"># Parameters recContact = 1</span>
+    <span class="n">Rrec</span> <span class="o">=</span> <span class="mf">1E-3</span> <span class="c1"># Ohm m^2</span>
+    <span class="c1"># Parameters recContact = 2</span>
+    <span class="n">Vp</span> <span class="o">=</span> <span class="mf">0.2</span> <span class="c1"># V</span>
+    <span class="n">Jp</span> <span class="o">=</span> <span class="mi">50</span> <span class="c1"># Am^-2</span>
+
+    <span class="c1"># SIMsalabim parameters</span>
+    <span class="n">sim_setup_tandem</span> <span class="o">=</span> <span class="s2">"simulation_setup.txt"</span>
+    <span class="n">session_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'../../'</span><span class="p">,</span><span class="s1">'SIMsalabim'</span><span class="p">,</span><span class="s1">'SimSS'</span><span class="p">)</span>
+    <span class="n">JVFile</span> <span class="o">=</span> <span class="s1">'JV.dat'</span>
+    <span class="n">varFile</span> <span class="o">=</span> <span class="s1">'none'</span>
+    <span class="n">logFile</span> <span class="o">=</span> <span class="s1">'log.txt'</span>
+
+    <span class="c1"># UUID = str(uuid.uuid4()) # Add a UUID to the simulation</span>
+    <span class="n">UUID</span> <span class="o">=</span> <span class="s1">''</span>
+
+    <span class="c1">############## Command line arguments  ##############</span>
+    <span class="c1">## Notes</span>
+    <span class="c1">## - The command line arguments are optional and can be provided in any order</span>
+    <span class="c1">## - Each command line argument must be provided in the format -par_name value</span>
+    <span class="c1">## - Possible arguments include all SIMsalabim parameters and tandem specific parameters as listed before</span>
+    <span class="c1">## - Special arguments</span>
+    <span class="c1">##   - sp : string</span>
+    <span class="c1">##     - The session path, i.e. the working directory for the simulation</span>
+    <span class="c1">##   - sim_setup_tandem : string</span>
+    <span class="c1">##     - The name of the simss simulation setup parameters file of the complete tandem</span>
+    <span class="c1">##   - UUID : string</span>
+    <span class="c1">##     - An UUID to add to the simulation (output)</span>
+
+    <span class="n">cmd_pars_dict</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">cmd_pars</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Check if any arguments are provided.</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="c1"># Each arguments should be in the format -par val, i.e. in pairs of two. Skip the first argument as this is the script name</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Error in command line parameters. Please provide arguments in the format -par_name value -par_name value ...'</span><span class="p">)</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">input_list</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+            <span class="c1"># Loop over the input list and put pairs into a dictionary with the first argument as key and the second argument as value</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">input_list</span><span class="p">),</span><span class="mi">2</span><span class="p">):</span>
+                <span class="c1"># Check if the key already exists, if not, add it to the cmd_pars_dict</span>
+                <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">input_list</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">:])</span> <span class="ow">in</span> <span class="n">cmd_pars_dict</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Duplicate parameter found in the command line parameters: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">input_list</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">:])</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+                    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">cmd_pars_dict</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">input_list</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">:])]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">input_list</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
+
+    <span class="c1"># Check and process specific keys/arguments that are not native SIMsalabim arguments</span>
+    <span class="c1"># Handle the session_path/sp argument separately, as the other parameters depend on this</span>
+    <span class="k">if</span> <span class="s1">'sp'</span> <span class="ow">in</span> <span class="n">cmd_pars_dict</span><span class="p">:</span>
+        <span class="n">session_path</span> <span class="o">=</span> <span class="n">cmd_pars_dict</span><span class="p">[</span><span class="s1">'sp'</span><span class="p">]</span>
+        <span class="c1"># remove from cmd_pars</span>
+        <span class="n">cmd_pars_dict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'sp'</span><span class="p">)</span>
+
+    <span class="c1"># Define mappings for keys and variables</span>
+    <span class="n">key_action_map</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'sim_setup_tandem'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">val</span><span class="p">:</span> <span class="p">{</span><span class="s1">'sim_setup_tandem'</span><span class="p">:</span> <span class="n">val</span><span class="p">},</span>
+        <span class="s1">'lid_sub1_end'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">val</span><span class="p">:</span> <span class="p">{</span><span class="s1">'lid_sub1_end'</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">)},</span>
+        <span class="s1">'lid_sub2_start'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">val</span><span class="p">:</span> <span class="p">{</span><span class="s1">'lid_sub2_start'</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">)},</span>
+        <span class="s1">'rec_contact_type'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">val</span><span class="p">:</span> <span class="p">{</span><span class="s1">'rec_contact_type'</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">)},</span>
+        <span class="s1">'Rrec'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">val</span><span class="p">:</span> <span class="p">{</span><span class="s1">'Rrec'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)},</span>
+        <span class="s1">'Vp'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">val</span><span class="p">:</span> <span class="p">{</span><span class="s1">'Vp'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)},</span>
+        <span class="s1">'Jp'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">val</span><span class="p">:</span> <span class="p">{</span><span class="s1">'Jp'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)},</span>
+        <span class="s1">'UUID'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">val</span><span class="p">:</span> <span class="p">{</span><span class="s1">'UUID'</span><span class="p">:</span> <span class="n">val</span><span class="p">},</span>
+    <span class="p">}</span>
+
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">cmd_pars_dict</span><span class="o">.</span><span class="n">keys</span><span class="p">()):</span>  <span class="c1"># Use list to avoid modifying the dictionary while iterating</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">key_action_map</span><span class="p">:</span>
+            <span class="c1"># Apply the corresponding action</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">key_action_map</span><span class="p">[</span><span class="n">key</span><span class="p">](</span><span class="n">cmd_pars_dict</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+            <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>  <span class="c1"># Dynamically update global variables</span>
+            <span class="n">cmd_pars_dict</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+
+    <span class="c1"># Handle remaining keys in `cmd_pars_dict` and add them to the cmd_pars list</span>
+    <span class="n">cmd_pars</span><span class="o">.</span><span class="n">extend</span><span class="p">({</span><span class="s1">'par'</span><span class="p">:</span> <span class="n">key</span><span class="p">,</span> <span class="s1">'val'</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">cmd_pars_dict</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+
+    <span class="n">returncode</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span>  <span class="n">run_tandem_simu</span><span class="p">(</span><span class="n">sim_setup_tandem</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">lid_sub1_end</span><span class="p">,</span> <span class="n">lid_sub2_start</span><span class="p">,</span> 
+                                           <span class="n">rec_contact_type</span><span class="p">,</span> <span class="n">Rrec</span><span class="p">,</span> <span class="n">Vp</span><span class="p">,</span> <span class="n">Jp</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span> <span class="p">,</span> <span class="n">JVFile</span><span class="p">,</span> <span class="n">varFile</span><span class="p">,</span> <span class="n">logFile</span><span class="p">,</span> 
+                                           <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">UUID</span><span class="o">=</span><span class="n">UUID</span><span class="p">)</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, 2025, 2024, Vincent M. Le Corre, Sander Heester, Fransien Elhorst, Joshua Luke Edmundson, L. Jan Anton Koster.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

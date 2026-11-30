@@ -1,0 +1,807 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pySIMsalabim.aux_funcs.light_pulse &mdash; pySIMsalabim 1.05 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/rtd_sphinx_search.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=0c049bae" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=8214e1ae"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../../../_static/js/rtd_search_config.js"></script>
+      <script src="../../../_static/js/rtd_sphinx_search.min.js"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/pySIMsalabim_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#additional-necessary-installs-for-the-drift-diffusion-software">Additional necessary installs for the drift-diffusion software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#testing">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html#disclaimer">Disclaimer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/light_dep_JVs.html">Steady-state light-intensity dependent JV simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/hysteresis.html">Hysteresis JV simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/JV_sweep.html">JV sweep simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/EQE.html">External quantum efficiency (EQE) simulation of a solar cell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/impedance.html">Impedance simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/CV.html">Capacitance versus voltage simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/IMPS.html">Intensity-Modulated photocurrent Spectroscopy simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/trPL.html">trPL simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../Notebook_Gallery.html">Notebooks gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">pySIMsalabim</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">pySIMsalabim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">pySIMsalabim.aux_funcs.light_pulse</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pySIMsalabim.aux_funcs.light_pulse</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Functions to run a ZimT simulation using a (Gaussian) light pulse"""</span>
+<span class="c1">######### Package Imports #########################################################################</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="c1"># import pySIMsalabim</span>
+<span class="c1">## Import pySIMsalabim, if not successful, add the parent directory to the system path</span>
+<span class="k">try</span> <span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pySIMsalabim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sim</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="c1"># Add the parent directory to the system path</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s1">'../..'</span><span class="p">)))</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pySIMsalabim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sim</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">general</span> <span class="k">as</span> <span class="n">utils_gen</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.utils.utils</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.utils.device_parameters</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="c1">######### Function Definitions ####################################################################</span>
+<div class="viewcode-block" id="create_spectrum">
+<a class="viewcode-back" href="../../../pySIMsalabim.aux_funcs.html#pySIMsalabim.aux_funcs.light_pulse.create_spectrum">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_spectrum</span><span class="p">(</span><span class="n">I_pulse</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">spectrum_name</span><span class="p">,</span> <span class="n">spectrum_path</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span> <span class="n">lambda_min</span><span class="o">=</span><span class="mf">280E-9</span><span class="p">,</span> <span class="n">lambda_max</span><span class="o">=</span><span class="mf">4000E-9</span><span class="p">,</span> <span class="n">lambda_step</span><span class="o">=</span><span class="mf">1E-9</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' Create a spectrum file with monochrqamtic wavelength, which contains the wavelength (lambda) and the irradiance (I) for each wavelength. </span>
+<span class="sd">    The spectrum is defined as a Gaussian pulse with the specified parameters.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    I_pulse : float</span>
+<span class="sd">        The intensity of the pulse in photons/m^2/pulse</span>
+<span class="sd">    wavelength : float</span>
+<span class="sd">        The wavelength of the pulse in meters</span>
+<span class="sd">    FWHM : float</span>
+<span class="sd">        The full width at half maximum (FWHM) of the pulse</span>
+<span class="sd">    session_path : string</span>
+<span class="sd">        The path to the session folder, which is the working directory for the simulation</span>
+<span class="sd">    spectrum_name : string</span>
+<span class="sd">        The name of the spectrum file to create, which will be saved in the session path/spectrum_path</span>
+<span class="sd">    spectrum_path : string, optional</span>
+<span class="sd">        The path to the folder where the spectrum file will be saved, relative to the session path, by default ''</span>
+<span class="sd">    lambda_min : float, optional</span>
+<span class="sd">        The minimum wavelength to include in the spectrum, by default 280E-9</span>
+<span class="sd">    lambda_max : float, optional</span>
+<span class="sd">        The maximum wavelength to include in the spectrum, by default 4000E-9</span>
+<span class="sd">    lambda_step : float, optional</span>
+<span class="sd">        The wavelength step to use in the spectrum, by default 1E-9</span>
+<span class="sd">    </span>
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    string</span>
+<span class="sd">        The path to the created spectrum file, relative to the session path</span>
+<span class="sd">    '''</span>
+    
+    <span class="c1"># Cover the entire lambda range, even though most will be zero</span>
+    <span class="n">lambdas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">lambda_min</span><span class="p">,</span> <span class="n">lambda_max</span><span class="p">,</span> <span class="n">lambda_step</span><span class="p">)</span>
+    <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lambdas</span><span class="p">))</span>
+
+    <span class="c1"># Calculate the Irradiance for the given wavelength</span>
+    <span class="n">Irr</span> <span class="o">=</span> <span class="p">(</span><span class="n">I_pulse</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">constants</span><span class="o">.</span><span class="n">h</span><span class="o">*</span><span class="n">sp</span><span class="o">.</span><span class="n">constants</span><span class="o">.</span><span class="n">c</span><span class="o">/</span><span class="n">wavelength</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">/</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span><span class="o">/</span><span class="n">FWHM</span><span class="p">)</span><span class="o">/</span><span class="mf">1E-9</span> 
+
+    <span class="c1"># Create a dataframe with the wavelengths and Irr</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'lambda'</span><span class="p">:</span> <span class="n">lambdas</span><span class="p">,</span> <span class="s1">'I'</span><span class="p">:</span> <span class="n">I</span><span class="p">})</span>
+
+    <span class="c1"># find the column where lambda is closest to the main pulse wavelength and add the irradiance for that wavelength</span>
+    <span class="n">closest_index</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lambdas</span> <span class="o">-</span> <span class="n">wavelength</span><span class="p">))</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">closest_index</span><span class="p">,</span> <span class="s1">'I'</span><span class="p">]</span> <span class="o">=</span> <span class="n">Irr</span>
+
+    <span class="c1"># Save the dataframe to a csv file</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span><span class="n">spectrum_path</span><span class="p">,</span> <span class="n">spectrum_name</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sep</span> <span class="o">=</span> <span class="s1">' '</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="s1">'</span><span class="si">%.3e</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">spectrum_path</span><span class="p">,</span> <span class="n">spectrum_name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="gaussian_pulse">
+<a class="viewcode-back" href="../../../pySIMsalabim.aux_funcs.html#pySIMsalabim.aux_funcs.light_pulse.gaussian_pulse">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gaussian_pulse</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">t_pulse</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' Normalised Gaussian light pulse (peak = 1) evaluated on a time array. G is forced to 0 at the first time point (t=0).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    time : array</span>
+<span class="sd">        The time array</span>
+<span class="sd">    t_pulse : float</span>
+<span class="sd">        The center of the pulse in time</span>
+<span class="sd">    FWHM : float</span>
+<span class="sd">        The full width at half maximum (FWHM) of the pulse</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array</span>
+<span class="sd">        The generation profile (G_frac) for each time point</span>
+<span class="sd">    '''</span>
+    <span class="n">sigma</span> <span class="o">=</span> <span class="n">FWHM</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">-</span> <span class="n">t_pulse</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">sigma</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="c1"># Input Function (Gaussian Laser Pulse)</span>
+    <span class="n">G</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span> <span class="c1"># Force G=0 at t=0</span>
+    <span class="k">return</span> <span class="n">G</span></div>
+
+
+<div class="viewcode-block" id="create_tVG_light_pulse">
+<a class="viewcode-back" href="../../../pySIMsalabim.aux_funcs.html#pySIMsalabim.aux_funcs.light_pulse.create_tVG_light_pulse">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_tVG_light_pulse</span><span class="p">(</span><span class="n">tmax</span><span class="p">,</span> <span class="n">tVG_name</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">t_scale</span> <span class="o">=</span> <span class="s1">'lin'</span><span class="p">,</span> <span class="n">t_step</span> <span class="o">=</span> <span class="mf">1E-9</span><span class="p">,</span> <span class="n">t_pulse</span> <span class="o">=</span> <span class="mf">40E-9</span><span class="p">,</span> <span class="n">FWHM</span> <span class="o">=</span> <span class="mf">2E-9</span><span class="p">,</span> <span class="n">freq</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">num_pulses</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">G_frac</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">steps_FWHM</span> <span class="o">=</span> <span class="mi">200</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' Create a tVG file for a light pulse simulation, which contains the time (t), the external voltage (Vext), the generation profile (G_frac) and the Track state for each time step. </span>
+<span class="sd">    The generation profile is defined as a Gaussian pulse with the specified parameters.</span>
+
+<span class="sd">    Two modes are available:</span>
+
+<span class="sd">    - single pulse (num_pulses is None, default): one pulse, simulated from t=0 until tmax, using t_scale and t_step.</span>
+<span class="sd">    - pulse train (num_pulses is not None): num_pulses pulses with a repetition frequency freq. Each period (1/freq) is</span>
+<span class="sd">      resolved with a fine linear grid (FWHM/steps_FWHM) over the pulse followed by 'steps' logarithmically spaced points until the end of the period ('log' t_scale), </span>
+<span class="sd">      or with 'steps' linearly spaced points over the period ('lin' t_scale). The grid of one pulse is then repeated num_pulses times. tmax and t_step are ignored in this mode.</span>
+<span class="sd">      The Track column is 1 at the end of the first period and 3 at the end of the following periods.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    tmax : float</span>
+<span class="sd">        The maximum time for the experiment (single pulse only)</span>
+<span class="sd">    tVG_name : string</span>
+<span class="sd">        The name of the tVG file to create, which will be saved in the session path</span>
+<span class="sd">    session_path : string</span>
+<span class="sd">        The path to the session folder, which is the working directory for the simulation</span>
+<span class="sd">    t_scale : string, optional</span>
+<span class="sd">        The time scale to use for the time array, which can be 'lin' for linear or 'log' for logarithmic, by default 'lin'</span>
+<span class="sd">    t_step : float, optional</span>
+<span class="sd">        The time step when using a linear scale and the shortest timestep using a logarithmic scale (single pulse only), by default 1E-9. Note: Make sure the time step is small enough to accurately describe the laser pulse, as defined by the FWHM.</span>
+<span class="sd">    t_pulse : float, optional</span>
+<span class="sd">        The center of the pulse in time (within each period for a pulse train). Make sure it is far enough from t=0 otherwise first part of pulse will be cut, </span>
+<span class="sd">        resulting in lower number of photons, by default 40E-9</span>
+<span class="sd">    FWHM : float, optional</span>
+<span class="sd">        The full width at half maximum (FWHM) of the pulse, by default 2E-9</span>
+<span class="sd">    freq : float, optional</span>
+<span class="sd">        The repetition frequency of the pulses in Hz, required when num_pulses is not None, by default None</span>
+<span class="sd">    num_pulses : int, optional</span>
+<span class="sd">        The number of pulses. If None, a single pulse is simulated until tmax, by default None</span>
+<span class="sd">    steps : int, optional</span>
+<span class="sd">        The number of time steps per pulse, i.e. per period 1/freq (pulse train only), by default 1000. For t_scale = 'lin' this is the total number of points per pulse. For t_scale = 'log' this is the number of points after the pulse; the pulse itself (from t=0 to t_pulse + 2*FWHM) is resolved with an additional fixed step of FWHM/steps_FWHM.</span>
+<span class="sd">    G_frac : float, optional</span>
+<span class="sd">        Scaling factor applied to the generation profile, by default 1</span>
+<span class="sd">    steps_FWHM : int, optional</span>
+<span class="sd">        The number of time steps per FWHM used to resolve the pulse for t_scale = 'log' (pulse train only), i.e. the time step over the pulse is FWHM/steps_FWHM, by default 200</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        0 if the tVG file is created successfully, -1 if there is an error</span>
+<span class="sd">    string</span>
+<span class="sd">        A message indicating the success or failure of the tVG file creation</span>
+<span class="sd">    '''</span>
+
+    <span class="k">if</span> <span class="n">num_pulses</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1">########### Single pulse until tmax ###########</span>
+        <span class="n">numPointsDecade</span> <span class="o">=</span> <span class="mi">1000</span> <span class="c1"># Number of points per decade for the logarithmic time array</span>
+
+        <span class="k">if</span> <span class="n">t_scale</span> <span class="o">==</span> <span class="s1">'lin'</span><span class="p">:</span>
+            <span class="c1"># Create a linear time array from 0 to tmax with a step of tstep</span>
+            <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">tmax</span><span class="o">+</span> <span class="n">t_step</span><span class="p">,</span> <span class="n">t_step</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Create a logarithmic time array from tstep to tmax</span>
+            <span class="n">steps</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">tmax</span><span class="o">/</span><span class="n">t_step</span><span class="p">)</span> <span class="o">*</span> <span class="n">numPointsDecade</span><span class="p">))</span>
+            <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">t_step</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">tmax</span><span class="p">),</span> <span class="n">num</span><span class="o">=</span><span class="n">steps</span><span class="p">)</span> 
+            <span class="c1"># Insert t=0 at the beginning of the time array, as this is skipped in the logspace</span>
+            <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="n">G</span> <span class="o">=</span> <span class="n">gaussian_pulse</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">t_pulse</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">)</span>
+        <span class="n">Track</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">),</span><span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span> <span class="c1"># Track state array, fixed to 0</span>
+        <span class="n">float_format</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%.4e</span><span class="s1">'</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1">########### Pulse train with frequency freq ###########</span>
+        <span class="k">if</span> <span class="n">freq</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">freq</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'A positive freq must be specified when num_pulses is not None'</span>
+        <span class="k">if</span> <span class="n">num_pulses</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'num_pulses must be at least 1'</span>
+
+        <span class="n">t_period</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">freq</span> <span class="c1"># Duration of one period</span>
+        <span class="n">pulse_stop</span> <span class="o">=</span> <span class="n">t_pulse</span> <span class="o">+</span> <span class="n">FWHM</span><span class="o">*</span><span class="mi">2</span> <span class="c1"># End of the finely resolved part of the pulse</span>
+        <span class="k">if</span> <span class="n">pulse_stop</span> <span class="o">&gt;=</span> <span class="n">t_period</span><span class="p">:</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'The pulse (t_pulse + 2*FWHM = </span><span class="si">{</span><span class="n">pulse_stop</span><span class="si">:</span><span class="s1">.3e</span><span class="si">}</span><span class="s1"> s) does not fit in one period (1/freq = </span><span class="si">{</span><span class="n">t_period</span><span class="si">:</span><span class="s1">.3e</span><span class="si">}</span><span class="s1"> s)'</span>
+
+        <span class="k">if</span> <span class="n">t_scale</span> <span class="o">==</span> <span class="s1">'log'</span><span class="p">:</span>
+            <span class="n">t_step_pulse</span> <span class="o">=</span> <span class="n">FWHM</span> <span class="o">/</span> <span class="n">steps_FWHM</span> <span class="c1"># steps_FWHM time steps per FWHM to accurately capture the shape of the pulse</span>
+            <span class="n">time_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">t_step_pulse</span><span class="p">,</span> <span class="n">pulse_stop</span><span class="p">,</span> <span class="n">t_step_pulse</span><span class="p">)</span>
+            <span class="n">time_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">time_</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="c1"># Start at t=0</span>
+            <span class="c1"># After the pulse, use a logarithmic time scale until the end of the period</span>
+            <span class="n">time_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">time_</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">geomspace</span><span class="p">(</span><span class="n">time_</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">t_period</span><span class="p">,</span> <span class="n">steps</span><span class="p">)))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">time_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">t_period</span><span class="p">,</span> <span class="n">steps</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">t_pulse</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">time_</span><span class="p">:</span>
+                <span class="c1"># Make sure the pulse maximum is part of the time array</span>
+                <span class="n">time_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">time_</span><span class="p">,</span> <span class="p">[</span><span class="n">t_pulse</span><span class="p">])))</span>
+
+        <span class="n">G_</span> <span class="o">=</span> <span class="n">gaussian_pulse</span><span class="p">(</span><span class="n">time_</span><span class="p">,</span> <span class="n">t_pulse</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">)</span> <span class="c1"># Generation profile of one period</span>
+
+        <span class="c1"># Track is 1 at the end of the first period and 3 at the end of the following periods</span>
+        <span class="n">Track_first</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time_</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">Track_first</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="n">Track_next</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time_</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">Track_next</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">3</span>
+
+        <span class="c1"># Repeat the period num_pulses times, skipping t=0 of the repeated periods as it equals the end of the previous one</span>
+        <span class="n">time</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">time_</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">time_</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">n</span><span class="o">*</span><span class="n">t_period</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_pulses</span><span class="p">)])</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">G_</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">G_</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">num_pulses</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">Track</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">Track_first</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">Track_next</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span> <span class="o">*</span> <span class="p">(</span><span class="n">num_pulses</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+
+        <span class="c1"># Make sure the precision of the time column is sufficient to distinguish subsequent time values</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">time</span><span class="p">))</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">FWHM</span><span class="o">/</span><span class="mi">10</span><span class="p">))</span> 
+        <span class="n">float_format</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'%.</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">res</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s1">e'</span>
+
+    <span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">time</span><span class="p">))</span> <span class="c1"># Voltage array</span>
+
+    <span class="c1"># Write to the tVG file</span>
+    <span class="n">tVG</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'t'</span><span class="p">:</span> <span class="n">time</span><span class="p">,</span> <span class="s1">'Vext'</span><span class="p">:</span> <span class="n">V</span><span class="p">,</span> <span class="s1">'G_frac'</span><span class="p">:</span> <span class="n">G</span><span class="o">*</span><span class="n">G_frac</span><span class="p">})</span>
+    <span class="n">tVG</span><span class="p">[</span><span class="s1">'Track'</span><span class="p">]</span> <span class="o">=</span> <span class="n">Track</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="c1"># Add the Track column separately, as it must be an integer and the other columns are floats</span>
+
+    <span class="c1"># Drop duplicate time values, which can occur when the time step is smaller than the precision of the time values. SIMsalabim stops on duplicate times. Keep the first occurrence.</span>
+    <span class="n">tVG</span> <span class="o">=</span> <span class="n">tVG</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">'t'</span><span class="p">],</span> <span class="n">keep</span><span class="o">=</span><span class="s1">'first'</span><span class="p">)</span>
+
+    <span class="n">tVG</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span><span class="n">tVG_name</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sep</span> <span class="o">=</span> <span class="s1">' '</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="n">float_format</span><span class="p">)</span>
+
+    <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Success'</span>
+    <span class="n">retval</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">return</span> <span class="n">retval</span><span class="p">,</span> <span class="n">msg</span></div>
+
+
+<div class="viewcode-block" id="run_light_pulse_simu">
+<a class="viewcode-back" href="../../../pySIMsalabim.aux_funcs.html#pySIMsalabim.aux_funcs.light_pulse.run_light_pulse_simu">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_light_pulse_simu</span><span class="p">(</span><span class="n">zimt_simulation_setup</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="n">t_scale</span><span class="p">,</span> <span class="n">t_step</span><span class="p">,</span> <span class="n">t_pulse</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">,</span> <span class="n">genProfile</span><span class="p">,</span> <span class="n">spectrum_type</span> <span class="o">=</span> <span class="s1">'laser'</span><span class="p">,</span> <span class="n">I</span> <span class="o">=</span> <span class="mf">6E15</span><span class="p">,</span> <span class="n">wavelength</span> <span class="o">=</span> <span class="mf">640E-9</span><span class="p">,</span> <span class="n">run_mode</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tVG_name</span> <span class="o">=</span> <span class="s1">'tVG.txt'</span><span class="p">,</span> <span class="n">tj_name</span> <span class="o">=</span> <span class="s1">'tj.dat'</span><span class="p">,</span><span class="n">log_name</span> <span class="o">=</span> <span class="s1">'log.txt'</span><span class="p">,</span> <span class="n">varFile</span> <span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">turnoff_autoTidy</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">verbose</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">threadsafe</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">freq</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">num_pulses</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">G_frac</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">steps_FWHM</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span> <span class="n">prepare_sandbox</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">keep_tmp</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' Run a ZimT simulation for a (gaussian) light pulse, or a train of light pulses when num_pulses is not None. The function will create the necessary tVG file, as well as take into account the type of generation profile specified by the user, and create the necessary spectrum file if needed. </span>
+<span class="sd">    Blocking layers (contactless device) are not handled here, see create_contactless_device in utils/device_parameters.py.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    zimt_simulation_setup : string</span>
+<span class="sd">        The name of the ZimT device parameters file, which should be located in the session path</span>
+<span class="sd">    session_path : string</span>
+<span class="sd">        The path to the session folder, which is the working directory for the simulation</span>
+<span class="sd">    t_max : float</span>
+<span class="sd">        The maximum time for the experiment (single pulse only)</span>
+<span class="sd">    t_scale : string</span>
+<span class="sd">        The time scale to use for the time array, which can be 'lin' for linear or 'log' for logarithmic</span>
+<span class="sd">    t_step : float</span>
+<span class="sd">        The time step for the tVG file (single pulse only)</span>
+<span class="sd">    t_pulse : float</span>
+<span class="sd">        The center of the pulse in time (within each period for a pulse train). Make sure it is far enough from t=0 otherwise first part of pulse will be cut, resulting in lower number of photons</span>
+<span class="sd">    FWHM : float</span>
+<span class="sd">        The full width at half maximum (FWHM) of the pulse</span>
+<span class="sd">    genProfile : string</span>
+<span class="sd">        The type of generation profile to use, which can be 'calc' for a calculated generation profile based on a spectrum, 'none' for no generation profile (in which case the generation rate should be specified in the simulation setup file or through cmd_pars), or a filename for a user supplied generation profile (in which case the file should be located in the session path)</span>
+<span class="sd">    spectrum_type : string, optional</span>
+<span class="sd">        The type of spectrum to use for the calculated generation profile, which can be 'laser' for a Gaussian spectrum based on the specified intensity, wavelength, and FWHM, or 'setup' to use the spectrum as specified in the simulation setup file, by default 'laser'</span>
+<span class="sd">    I : float, optional</span>
+<span class="sd">        The intensity of the pulse in photons/m^2/pulse, only used when genProfile is 'calc' and spectrum_type is 'laser', by default 6E15</span>
+<span class="sd">    wavelength : float, optional</span>
+<span class="sd">        The wavelength of the pulse in meters, only used when genProfile is 'calc' and spectrum_type is 'laser', by default 640E-9</span>
+<span class="sd">    run_mode : bool, optional</span>
+<span class="sd">        True when called from a user interface (e.g. The Shell), False when called directly from a script or notebook. With True, a message describing the outcome of the run is returned and nothing is printed to the console, by default False</span>
+<span class="sd">    tVG_name : string, optional</span>
+<span class="sd">        The name of the tVG file, by default 'tVG.txt'</span>
+<span class="sd">    tj_name : string, optional</span>
+<span class="sd">        The name of the tJ file, by default 'tj.dat'</span>
+<span class="sd">    log_name : string, optional</span>
+<span class="sd">        The name of the log file, by default 'log.txt'</span>
+<span class="sd">    varFile : string, optional</span>
+<span class="sd">        The name of the var file to create, by default 'none'. If 'none', no var file will be created and the varFile parameter will not be passed to ZimT.</span>
+<span class="sd">    cmd_pars : list of dict, optional</span>
+<span class="sd">        A list of dictionaries with the parameters to update in the simulation setup file, where each dictionary should have the format {'par': 'parameter_name', 'val': 'parameter_value'}, by default None</span>
+<span class="sd">    turnoff_autoTidy : bool, optional</span>
+<span class="sd">        Whether to turn off the autoTidy option in ZimT, by default True</span>
+<span class="sd">    verbose : bool, optional</span>
+<span class="sd">        Use verbose output, by default False</span>
+<span class="sd">    threadsafe : bool, optional</span>
+<span class="sd">        Whether to force run the simulation in a thread-safe way, by default False</span>
+<span class="sd">    freq : float, optional</span>
+<span class="sd">        The repetition frequency of the pulses in Hz, required when num_pulses is not None, by default None</span>
+<span class="sd">    num_pulses : int, optional</span>
+<span class="sd">        The number of pulses. If None, a single pulse is simulated until t_max, by default None</span>
+<span class="sd">    steps : int, optional</span>
+<span class="sd">        The number of time steps per pulse, i.e. per period 1/freq (pulse train only), by default 1000. For t_scale = 'lin' this is the total number of points per pulse. For t_scale = 'log' this is the number of points after the pulse; the pulse itself (from t=0 to t_pulse + 2*FWHM) is resolved with an additional fixed step of FWHM/steps_FWHM.</span>
+<span class="sd">    G_frac : float, optional</span>
+<span class="sd">        Scaling factor applied to the generation profile, by default 1</span>
+<span class="sd">    steps_FWHM : int, optional</span>
+<span class="sd">        The number of time steps per FWHM used to resolve the pulse for t_scale = 'log' (pulse train only), i.e. the time step over the pulse is FWHM/steps_FWHM, by default 200</span>
+<span class="sd">    prepare_sandbox : callable, optional</span>
+<span class="sd">        Only used for a filesafe run (threadsafe = True): function that modifies the inputs inside the sandbox, see run_simulation_filesafe, by default None</span>
+<span class="sd">    keep_tmp : bool, optional</span>
+<span class="sd">        Only used for a filesafe run (threadsafe = True): keep the sandbox, also after a successful run, by default False</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int        </span>
+<span class="sd">        Return code of the ZimT run (0, 2 and 95 mean a successful run, see SUCCESS_CODES in utils/general.py), </span>
+<span class="sd">        or -1 if the tVG file could not be created or the user supplied generation profile file was not found</span>
+<span class="sd">    string     </span>
+<span class="sd">        A message indicating the success or failure of the simulation</span>
+<span class="sd">    '''</span>
+    <span class="c1"># Use an absolute path, so file names that already contain session_path are not joined with it a second time</span>
+    <span class="n">session_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">session_path</span><span class="p">)</span>
+    
+    <span class="c1"># Create tVG for light pulse</span>
+    <span class="n">result</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">create_tVG_light_pulse</span><span class="p">(</span><span class="n">t_max</span><span class="p">,</span> <span class="n">tVG_name</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">t_scale</span><span class="p">,</span> <span class="n">t_step</span><span class="p">,</span> <span class="n">t_pulse</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="n">freq</span><span class="p">,</span> <span class="n">num_pulses</span><span class="o">=</span><span class="n">num_pulses</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="n">steps</span><span class="p">,</span> <span class="n">G_frac</span><span class="o">=</span><span class="n">G_frac</span><span class="p">,</span> <span class="n">steps_FWHM</span><span class="o">=</span><span class="n">steps_FWHM</span><span class="p">)</span>
+
+    <span class="c1"># Check if tVG file is created</span>
+    <span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+
+        <span class="c1"># Define mandatory options for ZimT:</span>
+        <span class="n">lp_args</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'dev_par_file'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">zimt_simulation_setup</span><span class="p">},</span>
+                        <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'tVGFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">tVG_name</span><span class="p">},</span>
+                        <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'tJFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">tj_name</span><span class="p">},</span>
+                        <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'varFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">varFile</span><span class="p">},</span>
+                        <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'logFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">log_name</span><span class="p">},</span>
+                        <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'genProfile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">genProfile</span><span class="p">}]</span>
+
+        <span class="c1"># Set the appropriate parameters for the specified genProfile</span>
+        <span class="k">if</span> <span class="n">genProfile</span> <span class="o">==</span> <span class="s1">'calc'</span><span class="p">:</span>
+            <span class="c1"># Create spectrum if the option 'laser' has been specified, otherwise we use the spectrum as specified in the simulation setup</span>
+            <span class="k">if</span> <span class="n">spectrum_type</span> <span class="o">==</span> <span class="s1">'laser'</span><span class="p">:</span>
+                <span class="n">spectrum</span> <span class="o">=</span> <span class="n">create_spectrum</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="s1">'spectrum.txt'</span><span class="p">,</span> <span class="s1">'../Data'</span> <span class="p">)</span>
+                <span class="n">lp_args</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'spectrum'</span><span class="p">,</span> <span class="s1">'val'</span><span class="p">:</span><span class="n">spectrum</span><span class="p">})</span>
+        <span class="k">elif</span> <span class="n">genProfile</span> <span class="o">!=</span> <span class="s1">'none'</span><span class="p">:</span> <span class="c1"># genProfile must be userFile, thus this is the filename</span>
+            <span class="c1"># Check if the file exists first</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">genProfile</span><span class="p">)):</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'User supplied generation profile file not found: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span><span class="w"> </span><span class="n">genProfile</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+                <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">msg</span>
+        
+        <span class="k">if</span> <span class="n">turnoff_autoTidy</span><span class="p">:</span>
+            <span class="n">lp_args</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'autoTidy'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="s1">'0'</span><span class="p">})</span>
+        
+        <span class="k">if</span> <span class="n">cmd_pars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">lp_args</span> <span class="o">=</span> <span class="n">update_cmd_pars</span><span class="p">(</span><span class="n">lp_args</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">threadsafe</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">run_simulation_filesafe</span><span class="p">(</span><span class="s1">'zimt'</span><span class="p">,</span> <span class="n">lp_args</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">run_mode</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">,</span> <span class="n">prepare_sandbox</span><span class="o">=</span><span class="n">prepare_sandbox</span><span class="p">,</span> <span class="n">keep_tmp</span><span class="o">=</span><span class="n">keep_tmp</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">utils_gen</span><span class="o">.</span><span class="n">run_simulation</span><span class="p">(</span><span class="s1">'zimt'</span><span class="p">,</span> <span class="n">lp_args</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">run_mode</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="n">verbose</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">message</span></div>
+
+<div class="viewcode-block" id="write_time_trace">
+<a class="viewcode-back" href="../../../pySIMsalabim.aux_funcs.html#pySIMsalabim.aux_funcs.light_pulse.write_time_trace">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_time_trace</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">output_file</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' Write a time trace (DataFrame with a time column 't') to a whitespace separated file, with enough digits to distinguish </span>
+<span class="sd">    subsequent time values. With a pulse train, the time steps in the later pulses can be many orders of magnitude smaller </span>
+<span class="sd">    than the time itself (e.g. 1E-11 s steps at t = 1E-3 s).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    df : DataFrame</span>
+<span class="sd">        The data to write, with the time in column 't'</span>
+<span class="sd">    output_file : string</span>
+<span class="sd">        The path of the file to write</span>
+<span class="sd">    '''</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'t'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">dt_min</span> <span class="o">=</span> <span class="n">dt</span><span class="p">[</span><span class="n">dt</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">dt</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">t_end</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'t'</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">dt_min</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">t_end</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">num_digits</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">t_end</span><span class="o">/</span><span class="n">dt_min</span><span class="p">)))</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">num_digits</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sep</span> <span class="o">=</span> <span class="s1">' '</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="sa">f</span><span class="s1">'%.</span><span class="si">{</span><span class="n">num_digits</span><span class="si">}</span><span class="s1">e'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="run_light_pulse_experiment">
+<a class="viewcode-back" href="../../../pySIMsalabim.aux_funcs.html#pySIMsalabim.aux_funcs.light_pulse.run_light_pulse_experiment">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_light_pulse_experiment</span><span class="p">(</span><span class="n">zimt_device_parameters</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="n">t_scale</span><span class="p">,</span> <span class="n">t_step</span><span class="p">,</span> <span class="n">t_pulse</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">,</span> <span class="n">process_tj</span><span class="p">,</span> <span class="n">layer_indices</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+                               <span class="n">genProfile</span> <span class="o">=</span> <span class="s1">'calc'</span><span class="p">,</span> <span class="n">spectrum_type</span> <span class="o">=</span> <span class="s1">'laser'</span><span class="p">,</span> <span class="n">I</span> <span class="o">=</span> <span class="mf">6E15</span><span class="p">,</span> <span class="n">wavelength</span> <span class="o">=</span> <span class="mf">640E-9</span><span class="p">,</span> <span class="n">G_ehp</span> <span class="o">=</span> <span class="mf">1E31</span><span class="p">,</span> <span class="n">lyr_idx_gen</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> 
+                               <span class="n">contactless_device</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">format_output</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">clean_simulation_setup</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">run_mode</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> 
+                               <span class="n">tVG_name</span> <span class="o">=</span> <span class="s1">'tVG.txt'</span><span class="p">,</span> <span class="n">output_file</span> <span class="o">=</span> <span class="s1">'output.dat'</span><span class="p">,</span> <span class="n">tj_name</span> <span class="o">=</span> <span class="s1">'tj.dat'</span><span class="p">,</span> <span class="n">log_name</span> <span class="o">=</span> <span class="s1">'log.txt'</span><span class="p">,</span> <span class="n">varFile</span> <span class="o">=</span> <span class="s1">'none'</span><span class="p">,</span> 
+                               <span class="n">block_layer_file</span> <span class="o">=</span> <span class="s1">'Block.txt'</span><span class="p">,</span> <span class="n">freq</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">num_pulses</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">G_frac</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">steps_FWHM</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span> 
+                               <span class="n">extra_cmd_pars</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' Run a light pulse experiment with ZimT (e.g. trPL, trSPV) and write the signal computed from the tj file to output_file.</span>
+<span class="sd">    This handles everything the light pulse experiments have in common: the UUID file names, the layer index checks, the uniform </span>
+<span class="sd">    generation rate for genProfile = 'none', the contactless device (blocking layers, in the session folder or in the sandbox of a </span>
+<span class="sd">    filesafe run), the run itself (see run_light_pulse_simu), and restoring the simulation setup and formatting the outputs afterwards.</span>
+<span class="sd">    The experiment only provides process_tj, which turns the tj data into the signal.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    zimt_device_parameters : string</span>
+<span class="sd">        The name of the ZimT device parameters file, which should be located in the session path</span>
+<span class="sd">    session_path : string</span>
+<span class="sd">        The path to the session folder, which is the working directory for the simulation</span>
+<span class="sd">    t_max : float</span>
+<span class="sd">        The maximum time for the experiment (single pulse only)</span>
+<span class="sd">    t_scale : string</span>
+<span class="sd">        The time scale to use for the time array, which can be 'lin' for linear or 'log' for logarithmic</span>
+<span class="sd">    t_step : float</span>
+<span class="sd">        The time step (single pulse only)</span>
+<span class="sd">    t_pulse : float</span>
+<span class="sd">        The center of the pulse in time (within each period for a pulse train)</span>
+<span class="sd">    FWHM : float</span>
+<span class="sd">        The full width at half maximum (FWHM) of the pulse</span>
+<span class="sd">    process_tj : callable</span>
+<span class="sd">        Function process_tj(data_tj, lyr_offset) that returns a DataFrame with the signal (time in column 't') from the tj data (DataFrame). </span>
+<span class="sd">        lyr_offset is the number to add to a layer index of the original device to get the index of that layer in the tj file </span>
+<span class="sd">        (1 for a contactless device, as the first blocking layer is l1, 0 otherwise). It is called before the outputs are formatted.</span>
+<span class="sd">    layer_indices : dict, optional</span>
+<span class="sd">        Layer indices to check, {description: index}, with indices starting from 1 for the first layer of the original device </span>
+<span class="sd">        (i.e. without blocking layers). A run with an index outside the device is not started, by default None</span>
+<span class="sd">    genProfile : string, optional</span>
+<span class="sd">        The type of generation profile to use, either 'calc', 'none', or a file name, by default 'calc'</span>
+<span class="sd">    spectrum_type : string, optional</span>
+<span class="sd">        The type of spectrum to use, either 'setup' or 'laser', by default 'laser'</span>
+<span class="sd">    I : float, optional</span>
+<span class="sd">        The intensity of the pulse in photons/m^2/pulse, only used if spectrum_type is 'laser', by default 6E15</span>
+<span class="sd">    wavelength : float, optional</span>
+<span class="sd">        The wavelength of the pulse in meters, only used if spectrum_type is 'laser', by default 640E-9</span>
+<span class="sd">    G_ehp : float, optional</span>
+<span class="sd">        The generation rate in m^-3 s^-1 of layer lyr_idx_gen, only used if genProfile is 'none', by default 1E31</span>
+<span class="sd">    lyr_idx_gen : int, optional</span>
+<span class="sd">        The index of the layer that gets the generation rate G_ehp when genProfile is 'none' (original device), by default None</span>
+<span class="sd">    contactless_device : bool, optional</span>
+<span class="sd">        Whether to use a contactless device architecture, which adds blocking layers to the simulation setup, by default False</span>
+<span class="sd">    format_output : bool, optional</span>
+<span class="sd">        Whether to format the output files to remove the blocking layers and update the layer indices back to their original values, by default True</span>
+<span class="sd">    clean_simulation_setup : bool, optional</span>
+<span class="sd">        Whether to restore the simulation setup to its original state (without blocking layers) and remove the blocking layer file after a run </span>
+<span class="sd">        with a contactless device, by default True. A filesafe run never changes the simulation setup in the session folder.</span>
+<span class="sd">    run_mode : bool, optional</span>
+<span class="sd">        True when called from a user interface, False when called directly from a script or notebook, by default False</span>
+<span class="sd">    tVG_name : string, optional</span>
+<span class="sd">        The name of the tVG file to create, by default 'tVG.txt'</span>
+<span class="sd">    output_file : string, optional</span>
+<span class="sd">        The name of the output file to create with the signal, by default 'output.dat'</span>
+<span class="sd">    tj_name : string, optional</span>
+<span class="sd">        The name of the tj file to create, by default 'tj.dat'</span>
+<span class="sd">    log_name : string, optional</span>
+<span class="sd">        The name of the log file to create, by default 'log.txt'</span>
+<span class="sd">    varFile : string, optional</span>
+<span class="sd">        The name of the var file to create, by default 'none'</span>
+<span class="sd">    block_layer_file : string, optional</span>
+<span class="sd">        The name of the blocking layer file, by default 'Block.txt'</span>
+<span class="sd">    freq : float, optional</span>
+<span class="sd">        The repetition frequency of the pulses in Hz, required when num_pulses is not None, by default None</span>
+<span class="sd">    num_pulses : int, optional</span>
+<span class="sd">        The number of pulses. If None, a single pulse is simulated until t_max, by default None</span>
+<span class="sd">    steps : int, optional</span>
+<span class="sd">        The number of time steps per pulse (pulse train only), by default 1000</span>
+<span class="sd">    G_frac : float, optional</span>
+<span class="sd">        Scaling factor applied to the generation profile, by default 1</span>
+<span class="sd">    steps_FWHM : int, optional</span>
+<span class="sd">        The number of time steps per FWHM used to resolve the pulse for t_scale = 'log' (pulse train only), by default 200</span>
+<span class="sd">    extra_cmd_pars : list of dict, optional</span>
+<span class="sd">        Parameters the experiment needs (e.g. specialOutput), added to the user's cmd_pars (the user's values take precedence), by default None</span>
+<span class="sd">    **kwargs : dict</span>
+<span class="sd">        Additional keyword arguments:</span>
+
+<span class="sd">        - verbose : bool, print the console output of the simulation, by default False</span>
+<span class="sd">        - UUID : str, added to the names of the tVG, tj, log, Var and output files, by default ''</span>
+<span class="sd">        - cmd_pars : List of dict with additional command line parameters (par, val keys), using the layer indices of the original device, by default None</span>
+<span class="sd">        - threadsafe : bool, run a filesafe run (see run_simulation_filesafe), by default True on Windows and False otherwise</span>
+<span class="sd">        - keep_tmp : bool, keep the sandbox of a filesafe run, also after a successful run, by default False</span>
+<span class="sd">        - turnoff_autoTidy : bool, turn off the autoTidy function of SIMsalabim, by default True for normal runs and False for filesafe runs</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        Return code of the ZimT run (0, 2 and 95 mean a successful run, 97 a timeout with partial results), or -1 if a layer index </span>
+<span class="sd">        is out of bounds, G_ehp has no layer, the contactless device could not be created or the tj file was not found</span>
+<span class="sd">    string</span>
+<span class="sd">        Return message to display on the UI, for both success and failed</span>
+<span class="sd">    '''</span>
+    <span class="c1"># Use an absolute path, so file names that already contain session_path are not joined with it a second time</span>
+    <span class="n">session_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">session_path</span><span class="p">)</span>
+    <span class="n">verbose</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'verbose'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="c1"># Check if the user wants to see the console output</span>
+    <span class="n">UUID</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'UUID'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span> <span class="c1"># Check if the user wants to add a UUID to the file names</span>
+    <span class="c1"># Copy, so the caller's list is not changed</span>
+    <span class="n">cmd_pars</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">par</span><span class="p">)</span> <span class="k">for</span> <span class="n">par</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'cmd_pars'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]]</span>
+    <span class="c1"># Filesafe runs are the default on Windows, where they are necessary for parallel simulations</span>
+    <span class="n">threadsafe</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'threadsafe'</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'nt'</span><span class="p">)</span> <span class="c1"># Check if the user wants a filesafe run (in its own sandbox, see run_simulation_filesafe)</span>
+    <span class="n">keep_tmp</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'keep_tmp'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="c1"># Keep the sandbox of a filesafe run, also after a successful run</span>
+    <span class="n">turnoff_autoTidy</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'turnoff_autoTidy'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="c1"># Check if the user wants to turn off the autoTidy function in SIMsalabim</span>
+    <span class="k">if</span> <span class="n">turnoff_autoTidy</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> 
+        <span class="n">turnoff_autoTidy</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">threadsafe</span>
+
+    <span class="c1"># Update the file names with the UUID</span>
+    <span class="n">dum_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'_</span><span class="si">{</span><span class="n">UUID</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">UUID</span> <span class="o">!=</span> <span class="s1">''</span> <span class="k">else</span> <span class="s1">''</span>
+    <span class="n">tj_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">tj_name</span><span class="p">)</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
+    <span class="n">tVG_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">tVG_name</span><span class="p">)</span>
+    <span class="n">log_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">log_name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">UUID</span> <span class="o">!=</span> <span class="s1">''</span><span class="p">:</span>
+        <span class="n">tj_file_name_base</span><span class="p">,</span> <span class="n">tj_file_name_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">tj_name</span><span class="p">)</span>
+        <span class="n">tj_name</span> <span class="o">=</span> <span class="n">tj_file_name_base</span> <span class="o">+</span> <span class="n">dum_str</span> <span class="o">+</span> <span class="n">tj_file_name_ext</span> 
+        <span class="n">tVG_name_base</span><span class="p">,</span> <span class="n">tVG_name_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">tVG_name</span><span class="p">)</span>
+        <span class="n">tVG_name</span> <span class="o">=</span> <span class="n">tVG_name_base</span> <span class="o">+</span> <span class="n">dum_str</span> <span class="o">+</span> <span class="n">tVG_name_ext</span>
+        <span class="n">log_name_base</span><span class="p">,</span> <span class="n">log_name_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">log_name</span><span class="p">)</span>
+        <span class="n">log_name</span> <span class="o">=</span> <span class="n">log_name_base</span> <span class="o">+</span> <span class="n">dum_str</span> <span class="o">+</span> <span class="n">log_name_ext</span>
+        <span class="n">output_file_base</span><span class="p">,</span> <span class="n">output_file_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">output_file</span><span class="p">)</span>
+        <span class="n">output_file</span> <span class="o">=</span> <span class="n">output_file_base</span> <span class="o">+</span> <span class="n">dum_str</span> <span class="o">+</span> <span class="n">output_file_ext</span>
+        <span class="k">if</span> <span class="n">varFile</span> <span class="o">!=</span> <span class="s1">'none'</span><span class="p">:</span>
+            <span class="n">var_file_base</span><span class="p">,</span> <span class="n">var_file_ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">varFile</span><span class="p">)</span>
+            <span class="n">varFile</span> <span class="o">=</span> <span class="n">var_file_base</span> <span class="o">+</span> <span class="n">dum_str</span> <span class="o">+</span> <span class="n">var_file_ext</span>
+            <span class="n">varFile</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span><span class="n">varFile</span><span class="p">)</span>
+
+    <span class="c1"># Remove the output and tj files of a previous run, so that old results cannot be mistaken for the results of this run</span>
+    <span class="k">for</span> <span class="n">old_file</span> <span class="ow">in</span> <span class="p">[</span><span class="n">output_file</span><span class="p">,</span> <span class="n">tj_name</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">old_file</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">old_file</span><span class="p">)</span>
+
+    <span class="c1"># Parameters the experiment needs, unless the user set them</span>
+    <span class="n">user_pars</span> <span class="o">=</span> <span class="p">{</span><span class="n">par</span><span class="p">[</span><span class="s1">'par'</span><span class="p">]</span> <span class="k">for</span> <span class="n">par</span> <span class="ow">in</span> <span class="n">cmd_pars</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">par</span> <span class="ow">in</span> <span class="n">extra_cmd_pars</span> <span class="ow">or</span> <span class="p">[]:</span>
+        <span class="k">if</span> <span class="n">par</span><span class="p">[</span><span class="s1">'par'</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">user_pars</span><span class="p">:</span>
+            <span class="n">cmd_pars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">par</span><span class="p">))</span>
+
+    <span class="c1"># When not using a calculated or user-defined generation profile, the generation rate must be specified in the layer parameters file. </span>
+    <span class="c1"># Therefore, we add the generation rate to the command line parameters to update the layer parameters file accordingly.</span>
+    <span class="k">if</span> <span class="n">genProfile</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">lyr_idx_gen</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"genProfile = 'none' needs the index of the layer with the generation rate G_ehp."</span>
+        <span class="n">cmd_pars</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'par'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'l</span><span class="si">{</span><span class="n">lyr_idx_gen</span><span class="si">}</span><span class="s1">.G_ehp'</span><span class="p">,</span> <span class="s1">'val'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">G_ehp</span><span class="p">)})</span>
+
+    <span class="c1"># Check if the layer indices specified by the user make sense given the original device architecture, </span>
+    <span class="c1"># i.e. without blocking layers (they can still be in the setup when a previous run kept them, clean_simulation_setup = False)</span>
+    <span class="n">dev_pars</span><span class="p">,</span><span class="n">layers</span> <span class="o">=</span> <span class="n">load_device_parameters</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">zimt_device_parameters</span><span class="p">)</span>
+    <span class="n">num_device_layers</span> <span class="o">=</span> <span class="nb">len</span><span class="p">([</span><span class="n">layer</span> <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">layers</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">contactless_device</span> <span class="ow">and</span> <span class="n">layer</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">block_layer_file</span><span class="p">)])</span>
+    <span class="n">checks</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">layer_indices</span> <span class="ow">or</span> <span class="p">{})</span>
+    <span class="k">if</span> <span class="n">genProfile</span> <span class="o">==</span> <span class="s1">'none'</span><span class="p">:</span>
+        <span class="n">checks</span><span class="p">[</span><span class="s1">'layer with the generation rate'</span><span class="p">]</span> <span class="o">=</span> <span class="n">lyr_idx_gen</span>
+    <span class="k">for</span> <span class="n">description</span><span class="p">,</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">checks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">idx</span> <span class="o">&lt;=</span> <span class="n">num_device_layers</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'Layer index </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">description</span><span class="si">}</span><span class="s1">) is out of bounds for the used device architecture. The device has only </span><span class="si">{</span><span class="n">num_device_layers</span><span class="si">}</span><span class="s1"> layer(s).'</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">msg</span>
+
+    <span class="c1"># Add the blocking layers to the simulation setup if a contactless device architecture is used.</span>
+    <span class="c1"># A filesafe run (threadsafe) does this inside its sandbox only, so the simulation setup in the session folder is never changed.</span>
+    <span class="n">prepare_sandbox</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">original_setup_text</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">contactless_device</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">threadsafe</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">prepare_sandbox</span><span class="p">(</span><span class="n">sandbox</span><span class="p">,</span> <span class="n">simulation_setup</span><span class="p">,</span> <span class="n">cmd_pars_sandbox</span><span class="p">):</span>
+                <span class="n">returncode</span><span class="p">,</span> <span class="n">cmd_pars_sandbox</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">create_contactless_device</span><span class="p">(</span><span class="n">sandbox</span><span class="p">,</span> <span class="n">simulation_setup</span><span class="p">,</span> <span class="n">block_layer_file</span><span class="o">=</span><span class="n">block_layer_file</span><span class="p">,</span> <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">cmd_pars_sandbox</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Could not create a contactless device from </span><span class="si">{</span><span class="n">simulation_setup</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">cmd_pars_sandbox</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Keep the exact text of the setup, so it can be restored byte for byte after the run (if not converted already)</span>
+            <span class="k">if</span> <span class="n">num_device_layers</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">layers</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">zimt_device_parameters</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+                    <span class="n">original_setup_text</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+            <span class="n">returncode</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">block_layer_file</span> <span class="o">=</span> <span class="n">create_contactless_device</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">zimt_device_parameters</span><span class="p">,</span> <span class="n">block_layer_file</span><span class="o">=</span><span class="n">block_layer_file</span><span class="p">,</span> <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">cmd_pars</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'Could not create a contactless device from </span><span class="si">{</span><span class="n">zimt_device_parameters</span><span class="si">}</span><span class="s1">.'</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># Run the ZimT simulation for a (Gaussian) light pulse. The signal is then calculated from the output.</span>
+        <span class="n">result</span><span class="p">,</span> <span class="n">message</span> <span class="o">=</span> <span class="n">run_light_pulse_simu</span><span class="p">(</span><span class="n">zimt_device_parameters</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="n">t_scale</span><span class="p">,</span> <span class="n">t_step</span><span class="p">,</span> <span class="n">t_pulse</span><span class="p">,</span> <span class="n">FWHM</span><span class="p">,</span> 
+                                               <span class="n">genProfile</span><span class="p">,</span> <span class="n">spectrum_type</span><span class="p">,</span> <span class="n">I</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">run_mode</span><span class="p">,</span> <span class="n">tVG_name</span><span class="p">,</span> <span class="n">tj_name</span><span class="p">,</span> <span class="n">log_name</span><span class="p">,</span> 
+                                               <span class="n">varFile</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">turnoff_autoTidy</span><span class="p">,</span> <span class="n">verbose</span><span class="p">,</span> <span class="n">threadsafe</span><span class="p">,</span>
+                                               <span class="n">freq</span><span class="o">=</span><span class="n">freq</span><span class="p">,</span> <span class="n">num_pulses</span><span class="o">=</span><span class="n">num_pulses</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="n">steps</span><span class="p">,</span> <span class="n">G_frac</span><span class="o">=</span><span class="n">G_frac</span><span class="p">,</span> <span class="n">steps_FWHM</span><span class="o">=</span><span class="n">steps_FWHM</span><span class="p">,</span>
+                                               <span class="n">prepare_sandbox</span><span class="o">=</span><span class="n">prepare_sandbox</span><span class="p">,</span> <span class="n">keep_tmp</span><span class="o">=</span><span class="n">keep_tmp</span><span class="p">)</span>
+
+        <span class="c1"># 0: success, 2: auto stopped, 95: finished with some non-converged points, 97: timeout.</span>
+        <span class="c1"># With a timeout, the tj file contains the results up to the moment the simulation was stopped (e.g. only part of the pulses),</span>
+        <span class="c1"># so we still write these (partial) results to the output file.</span>
+        <span class="k">if</span> <span class="n">result</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">97</span><span class="p">]:</span>
+            <span class="c1"># Check if the file exists first</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">tj_name</span><span class="p">):</span>
+                <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'tj file not found: </span><span class="si">{</span><span class="n">tj_name</span><span class="si">}</span><span class="s1">'</span>
+
+            <span class="k">if</span> <span class="n">result</span> <span class="o">==</span> <span class="mi">97</span><span class="p">:</span>
+                <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">message</span><span class="p">)</span> <span class="o">+</span> <span class="s1">' The output file only contains the results until the simulation was stopped, increase the timeout parameter (or use timeout = -1) to simulate the full experiment.'</span>
+
+            <span class="n">data_tj</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">tj_name</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">)</span>
+            <span class="c1"># The first blocking layer of a contactless device is l1, so the layers of the original device are shifted by one</span>
+            <span class="n">df_signal</span> <span class="o">=</span> <span class="n">process_tj</span><span class="p">(</span><span class="n">data_tj</span><span class="p">,</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">contactless_device</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">write_time_trace</span><span class="p">(</span><span class="n">df_signal</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="c1"># Restore the simulation setup (if asked) and format the output files to remove the blocking layers and update the </span>
+        <span class="c1"># layer indices back to their original values. The setup is restored even when the run failed.</span>
+        <span class="k">if</span> <span class="n">contactless_device</span> <span class="ow">and</span> <span class="p">(</span><span class="n">format_output</span> <span class="ow">or</span> <span class="n">clean_simulation_setup</span><span class="p">):</span>
+            <span class="n">process_output_contactless</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">zimt_device_parameters</span><span class="p">,</span> <span class="s1">'zimt'</span><span class="p">,</span> <span class="n">format_output</span> <span class="o">=</span> <span class="n">format_output</span> <span class="ow">and</span> <span class="n">result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> 
+                                       <span class="n">clean_simulation_setup</span> <span class="o">=</span> <span class="n">clean_simulation_setup</span><span class="p">,</span> <span class="n">tJ_file</span> <span class="o">=</span> <span class="n">tj_name</span><span class="p">,</span> <span class="n">Var_file</span> <span class="o">=</span> <span class="n">varFile</span><span class="p">,</span> 
+                                       <span class="n">block_layer_file</span> <span class="o">=</span> <span class="n">block_layer_file</span><span class="p">,</span> <span class="n">log_file</span> <span class="o">=</span> <span class="n">log_name</span><span class="p">)</span>
+            <span class="c1"># Restore the exact original text (process_output_contactless rewrites the setup with its own formatting)</span>
+            <span class="k">if</span> <span class="n">clean_simulation_setup</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">threadsafe</span> <span class="ow">and</span> <span class="n">original_setup_text</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">zimt_device_parameters</span><span class="p">),</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fp</span><span class="p">:</span>
+                    <span class="n">fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">original_setup_text</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">message</span></div>
+
+
+<div class="viewcode-block" id="select_pulses">
+<a class="viewcode-back" href="../../../pySIMsalabim.aux_funcs.html#pySIMsalabim.aux_funcs.light_pulse.select_pulses">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">select_pulses</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">freq</span><span class="p">,</span> <span class="n">t_pulse</span><span class="p">,</span> <span class="n">pulse</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' Select one or several pulses of a pulse train in a time trace. Pulse n (starting from 1) covers the period from (n-1)/freq to n/freq </span>
+<span class="sd">    and is centred at t_pulse + (n-1)/freq.</span>
+
+<span class="sd">    The number of pulses in the trace is the number of pulse centres (t_pulse + (n-1)/freq) within the simulated time range. </span>
+<span class="sd">    This can be smaller than the number of simulated pulses, as ZimT stops the simulation early when the state at the end of a pulse </span>
+<span class="sd">    no longer changes from pulse to pulse. If the simulation was interrupted (e.g. timeout), the last pulse can be incomplete.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    t : array</span>
+<span class="sd">        The time values of the trace in s</span>
+<span class="sd">    freq : float</span>
+<span class="sd">        The repetition frequency of the pulses in Hz</span>
+<span class="sd">    t_pulse : float</span>
+<span class="sd">        The center of the pulse within each period in s</span>
+<span class="sd">    pulse : int or list of int, optional</span>
+<span class="sd">        The pulse(s) to select, starting from 1 for the first pulse. Negative values count from the end of the trace,</span>
+<span class="sd">        i.e. -1 is the last pulse, by default -1</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        The number of pulses in the trace</span>
+<span class="sd">    list of tuple</span>
+<span class="sd">        For each selected pulse: (pulse index starting from 0, time relative to the start of its period (array), mask of its period (bool array)).</span>
+<span class="sd">        The period includes both its start and end point, so all pulses have the same time grid.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the trace ends before the center of the first pulse, or a pulse is not in the trace</span>
+<span class="sd">    '''</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">t_period</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">freq</span>
+
+    <span class="c1"># Tolerance to compare time values, as the time values in the file have a limited precision: half of the smallest time step</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">tol</span> <span class="o">=</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">dt</span><span class="p">[</span><span class="n">dt</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">dt</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+
+    <span class="c1"># Number of pulses in the trace: number of pulse centres t_pulse + n/freq (n = 0, 1, ...) within the simulated time range</span>
+    <span class="n">num_pulses</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">t</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">t_pulse</span> <span class="o">+</span> <span class="n">tol</span><span class="p">)</span><span class="o">*</span><span class="n">freq</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">num_pulses</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The output file ends at t = </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s1">.3e</span><span class="si">}</span><span class="s1"> s, before the center of the first pulse (t_pulse = </span><span class="si">{</span><span class="n">t_pulse</span><span class="si">:</span><span class="s1">.3e</span><span class="si">}</span><span class="s1"> s).'</span><span class="p">)</span>
+
+    <span class="n">pulses</span> <span class="o">=</span> <span class="p">[</span><span class="n">pulse</span><span class="p">]</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">pulse</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">pulse</span><span class="p">)</span>
+
+    <span class="n">selected</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pulses</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">num_pulses</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'pulse must be between 1 and </span><span class="si">{</span><span class="n">num_pulses</span><span class="si">}</span><span class="s1"> or between -</span><span class="si">{</span><span class="n">num_pulses</span><span class="si">}</span><span class="s1"> and -1, as the file contains </span><span class="si">{</span><span class="n">num_pulses</span><span class="si">}</span><span class="s1"> pulse(s). Got </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">num_pulses</span> <span class="o">+</span> <span class="n">p</span> <span class="c1"># Index starting from 0</span>
+        <span class="n">t_rel</span> <span class="o">=</span> <span class="n">t</span> <span class="o">-</span> <span class="n">idx</span><span class="o">*</span><span class="n">t_period</span> <span class="c1"># Time relative to the start of the period of this pulse</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">t_rel</span> <span class="o">&gt;</span> <span class="o">-</span><span class="n">tol</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">t_rel</span> <span class="o">&lt;</span> <span class="n">t_period</span> <span class="o">+</span> <span class="n">tol</span><span class="p">)</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">idx</span><span class="p">,</span> <span class="n">t_rel</span><span class="p">,</span> <span class="n">mask</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">num_pulses</span><span class="p">,</span> <span class="n">selected</span></div>
+
+
+<div class="viewcode-block" id="time_unit_factor">
+<a class="viewcode-back" href="../../../pySIMsalabim.aux_funcs.html#pySIMsalabim.aux_funcs.light_pulse.time_unit_factor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">time_unit_factor</span><span class="p">(</span><span class="n">t_unit</span> <span class="o">=</span> <span class="s1">'s'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">''' Get the factor to convert a time in s to the unit used on the time axis of a plot</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    t_unit : string, optional</span>
+<span class="sd">        The unit of the time axis, 's', 'ms', 'us' or 'ns', by default 's'</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        The factor to multiply a time in s with</span>
+<span class="sd">    string</span>
+<span class="sd">        The label of the unit (e.g. 'µs')</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If t_unit is not 's', 'ms', 'us' or 'ns'</span>
+<span class="sd">    '''</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'s'</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'s'</span><span class="p">),</span> <span class="s1">'ms'</span><span class="p">:</span> <span class="p">(</span><span class="mf">1E3</span><span class="p">,</span> <span class="s1">'ms'</span><span class="p">),</span> <span class="s1">'us'</span><span class="p">:</span> <span class="p">(</span><span class="mf">1E6</span><span class="p">,</span> <span class="s1">'µs'</span><span class="p">),</span> <span class="s1">'ns'</span><span class="p">:</span> <span class="p">(</span><span class="mf">1E9</span><span class="p">,</span> <span class="s1">'ns'</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="n">t_unit</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">units</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"t_unit must be one of </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">units</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">t_unit</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">units</span><span class="p">[</span><span class="n">t_unit</span><span class="p">]</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, 2025, 2024, Vincent M. Le Corre, Sander Heester, Fransien Elhorst, Joshua Luke Edmundson, L. Jan Anton Koster.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

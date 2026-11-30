@@ -1,0 +1,256 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layers without electrodes &mdash; pySIMsalabim 1.05 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/rtd_sphinx_search.min.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=0c049bae" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8214e1ae"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script src="../_static/js/rtd_search_config.js"></script>
+      <script src="../_static/js/rtd_sphinx_search.min.js"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/pySIMsalabim_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html#additional-necessary-installs-for-the-drift-diffusion-software">Additional necessary installs for the drift-diffusion software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html#testing">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html#disclaimer">Disclaimer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log.html">Change Log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="light_dep_JVs.html">Steady-state light-intensity dependent JV simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hysteresis.html">Hysteresis JV simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="JV_sweep.html">JV sweep simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EQE.html">External quantum efficiency (EQE) simulation of a solar cell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="impedance.html">Impedance simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CV.html">Capacitance versus voltage simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="IMPS.html">Intensity-Modulated photocurrent Spectroscopy simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trPL.html">trPL simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Notebook_Gallery.html">Notebooks gallery</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../modules.html">pySIMsalabim</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">pySIMsalabim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Layers without electrodes</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/kostergroup/pySIMsalabim/blob/main/docs/source/examples/Layers_without_electrodes.ipynb" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Layers-without-electrodes">
+<h1>Layers without electrodes<a class="headerlink" href="#Layers-without-electrodes" title="Link to this heading"></a></h1>
+<p>This Notebook demonstrates a simple example how to set up a simulation to simulate semiconductor layers without electrodes (For more information, see <a class="reference external" href="http://simsalabim-online.com/manual/section_layers_without_electrodes.html">Application Note 6.1 in SIMsalabim Manual</a>).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pySIMsalabim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sim</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span> <span class="c1"># add parent directory to sys.path if pySIMsalabim is not installed</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'..'</span><span class="p">)</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pySIMsalabim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sim</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.utils.device_parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_contactless_device</span><span class="p">,</span> <span class="n">process_output_contactless</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.utils.general</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_simulation</span><span class="p">,</span> <span class="n">SUCCESS_CODES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pySIMsalabim.aux_funcs.light_pulse</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_tVG_light_pulse</span>
+
+<span class="c1"># Use the default input files shipped with the pySIMsalabim tests (pySIMsalabim/tests/sim_inputs/default):</span>
+<span class="c1"># check that they match the SIMsalabim version and copy them into SIMsalabim/SimSS and SIMsalabim/ZimT</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'..'</span><span class="p">,</span> <span class="s1">'pySIMsalabim'</span><span class="p">,</span> <span class="s1">'tests'</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sim_inputs_setup</span><span class="w"> </span><span class="kn">import</span> <span class="n">prepare_test_inputs</span><span class="p">,</span> <span class="n">cleanup_test_inputs</span>
+<span class="n">prepare_test_inputs</span><span class="p">(</span><span class="n">convert</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Test inputs for SimSS: version matches SIMsalabim 5.37
+Test inputs for ZimT: version matches SIMsalabim 5.37
+Copying the SimSS test inputs to /home/lecorre/Desktop/pySIMsalabim/SIMsalabim/SimSS
+Copying the ZimT test inputs to /home/lecorre/Desktop/pySIMsalabim/SIMsalabim/ZimT
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">################# Parameter setup ######################</span>
+
+<span class="c1"># Set the path to the simulation setup file</span>
+<span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s1">'..'</span><span class="p">)</span>
+<span class="n">session_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cwd</span><span class="p">,</span> <span class="s1">'SIMsalabim'</span><span class="p">,</span><span class="s1">'ZimT'</span><span class="p">)</span>
+<span class="n">zimt_simulation_setup</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="s1">'simulation_setup_trPL_test.txt'</span><span class="p">)</span>
+
+<span class="c1"># Define the output file names</span>
+<span class="n">tJFile</span> <span class="o">=</span> <span class="s1">'tJ.dat'</span>
+<span class="n">VarFile</span> <span class="o">=</span> <span class="s1">'Var.dat'</span>
+<span class="n">tVGFile</span> <span class="o">=</span> <span class="s1">'tVG.txt'</span>
+<span class="n">logFile</span> <span class="o">=</span> <span class="s1">'log.txt'</span>
+
+<span class="c1"># Create the arguments for the simulation</span>
+<span class="n">cmd_pars</span> <span class="o">=</span> <span class="p">[{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'dev_par_file'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">zimt_simulation_setup</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'tVGFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">tVGFile</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'tJFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">tJFile</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'varFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">VarFile</span><span class="p">},</span>
+                <span class="p">{</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'logFile'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="n">logFile</span><span class="p">}]</span>
+
+<span class="c1"># Specific parameters for simulating semiconductor devices without electrodes.</span>
+<span class="n">simulation_type</span> <span class="o">=</span> <span class="s1">'zimt'</span>  <span class="c1"># 'simss' or 'zimt'</span>
+<span class="n">contactless_device</span> <span class="o">=</span> <span class="kc">True</span> <span class="c1"># If True, use a contactless device architecture, which adds blocking layers to the simulation setup.</span>
+<span class="n">format_output</span> <span class="o">=</span> <span class="kc">True</span> <span class="c1"># Whether to format the output files to remove all entries and elements related to the blocking layers and update the layer indices back to their original values</span>
+
+<span class="c1"># Set a layer property, whose layer index must match the original device architecture, as it will be reassigned automatically upon addition of the blocking layers.</span>
+<span class="n">cmd_pars</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'par'</span><span class="p">:</span><span class="s1">'l1.N_t_bulk'</span><span class="p">,</span><span class="s1">'val'</span><span class="p">:</span><span class="s1">'5E20'</span><span class="p">})</span> <span class="c1"># TEMPORARY</span>
+
+<span class="c1"># Create the tVG file for ZimT: a single Gaussian light pulse (FWHM of 2 ns, centred at 50 ns), simulated up to 1 µs on a log time scale</span>
+<span class="n">create_tVG_light_pulse</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">tVGFile</span><span class="p">,</span> <span class="n">session_path</span><span class="p">,</span> <span class="n">t_scale</span> <span class="o">=</span> <span class="s1">'log'</span><span class="p">,</span> <span class="n">t_step</span> <span class="o">=</span> <span class="mf">1e-9</span><span class="p">,</span> <span class="n">t_pulse</span> <span class="o">=</span> <span class="mf">50e-9</span><span class="p">,</span> <span class="n">FWHM</span> <span class="o">=</span> <span class="mf">2e-9</span><span class="p">)</span>
+
+<span class="c1">################# Run the simulation ######################</span>
+
+<span class="c1">## Create the contactless device ##</span>
+<span class="n">returncode</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">block_layer_file</span> <span class="o">=</span> <span class="n">create_contactless_device</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">zimt_simulation_setup</span><span class="p">,</span> <span class="n">cmd_pars</span> <span class="o">=</span> <span class="n">cmd_pars</span><span class="p">)</span>
+
+<span class="c1">## Run a simulation or experiment with the contactless device architecture ##</span>
+<span class="k">if</span> <span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">returncode</span><span class="p">,</span> <span class="n">mess</span> <span class="o">=</span> <span class="n">run_simulation</span><span class="p">(</span><span class="n">simulation_type</span><span class="p">,</span> <span class="n">cmd_pars</span><span class="p">,</span> <span class="n">session_path</span><span class="p">)</span>
+
+    <span class="c1">## Format the output files (optional) ##</span>
+    <span class="c1"># This removes all entries and elements related to the blocking layers and update the layer indices back to their original values</span>
+    <span class="k">if</span> <span class="n">returncode</span> <span class="ow">in</span> <span class="n">SUCCESS_CODES</span><span class="p">:</span> <span class="c1"># 0: success, 2: auto stopped, 95: some points did not converge</span>
+        <span class="k">if</span> <span class="n">format_output</span><span class="p">:</span>
+            <span class="c1"># Note: If the VarFile is specified, formatting it can take a significant amount of time, especially for large simulations, due to the large number of changes needed to be made. If the VarFile is not needed, consider setting it to 'none'</span>
+            <span class="n">process_output_contactless</span><span class="p">(</span><span class="n">session_path</span><span class="p">,</span> <span class="n">zimt_simulation_setup</span><span class="p">,</span> <span class="n">simulation_type</span><span class="p">,</span> <span class="n">format_output</span> <span class="o">=</span> <span class="n">format_output</span><span class="p">,</span>
+                                                <span class="n">clean_simulation_setup</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tJ_file</span> <span class="o">=</span> <span class="n">tJFile</span><span class="p">,</span> <span class="n">Var_file</span> <span class="o">=</span> <span class="n">VarFile</span><span class="p">,</span> <span class="n">block_layer_file</span> <span class="o">=</span> <span class="n">block_layer_file</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Simulation finished with return code </span><span class="si">{</span><span class="n">returncode</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Simulation failed with return code </span><span class="si">{</span><span class="n">returncode</span><span class="si">}</span><span class="s2">. No output files were formatted."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Failed to create contactless device architecture. Return code: </span><span class="si">{</span><span class="n">returncode</span><span class="si">}</span><span class="s2">. No simulation was run."</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Simulation finished with return code 0.
+</pre></div></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Clean up the output files (comment out if you want to keep the output files)</span>
+<span class="c1"># sim.clean_all_output(session_path)</span>
+
+<span class="c1"># Remove the test input files copied into the SIMsalabim folder</span>
+<span class="n">cleanup_test_inputs</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, 2025, 2024, Vincent M. Le Corre, Sander Heester, Fransien Elhorst, Joshua Luke Edmundson, L. Jan Anton Koster.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
